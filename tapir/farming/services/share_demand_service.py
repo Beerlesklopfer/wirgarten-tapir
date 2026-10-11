@@ -1,7 +1,8 @@
 import datetime
 from collections import defaultdict
-from dataclasses import dataclass
 from decimal import Decimal
+
+import numpy as np
 
 from tapir.bakery.services.bread_delivery_context_service import (
     BreadDeliveryContextService,
@@ -12,6 +13,11 @@ from tapir.deliveries.services.delivery_date_calculator import DeliveryDateCalcu
 from tapir.deliveries.services.joker_management_service import JokerManagementService
 from tapir.deliveries.services.pick_list_builder import PickListBuilder
 from tapir.farming.models import ShareContent
+from tapir.farming.services.demand_tensor import (
+    DeliveryWeek,
+    DemandEntry,
+    DemandTensor,
+)
 from tapir.subscriptions.services.automatic_subscription_renewal_service import (
     AutomaticSubscriptionRenewalService,
 )
@@ -26,23 +32,6 @@ from tapir.wirgarten.service.products import get_product_price
 HUNDRED = Decimal(100)
 
 
-@dataclass(frozen=True)
-class DeliveryWeek:
-    year: int
-    week: int
-    delivery_date: datetime.date
-
-
-@dataclass(frozen=True)
-class DemandEntry:
-    year: int
-    week: int
-    delivery_date: datetime.date
-    pickup_location_id: str
-    crop_id: str
-    quantity: Decimal
-
-
 class ShareDemandService:
     """How much of each crop the shares need, per delivery week and pickup location.
 
@@ -50,6 +39,11 @@ class ShareDemandService:
     member's pickup location at the delivery date, delivery cycles, weeks without
     delivery, jokers and donations. Multiplied by the share contents and, as
     configured, scaled to the planned capacity and increased by a safety margin.
+
+    The calculation is a tensor contraction over weeks w, pickup locations l,
+    products p and crops c:
+
+        demand[w, l, c] = sum_p shares[w, l, p] * capacity[w, p] * content[w, p, c] * week[w]
     """
 
     @classmethod
@@ -61,60 +55,61 @@ class ShareDemandService:
         pickup_location_id: str | None = None,
         planning_basis: str | None = None,
     ) -> list[DemandEntry]:
+        tensor = cls.get_demand_tensor(start_date, end_date, cache, planning_basis)
+        if pickup_location_id is not None:
+            tensor = tensor.for_location(pickup_location_id)
+        return tensor.to_entries()
+
+    @classmethod
+    def get_demand_tensor(
+        cls,
+        start_date: datetime.date,
+        end_date: datetime.date,
+        cache: dict,
+        planning_basis: str | None = None,
+    ) -> DemandTensor:
         if planning_basis is None:
             planning_basis = get_parameter_value(
                 ParameterKeys.FARMING_PLANNING_BASIS, cache=cache
             )
-        safety_factor = (
-            1
-            + Decimal(
-                get_parameter_value(
-                    ParameterKeys.FARMING_SAFETY_MARGIN_PERCENT, cache=cache
-                )
-            )
-            / HUNDRED
+        weeks = cls.get_delivery_weeks(start_date, end_date, cache)
+        contents = cls.get_share_contents(start_date, end_date, weeks)
+        product_ids = sorted({content.product_id for content in contents})
+        crop_ids = sorted({content.crop_id for content in contents})
+
+        content_matrix = cls.build_content_matrix(
+            weeks, product_ids, crop_ids, contents
         )
-        expected_joker_factor = (
-            1
-            - Decimal(
-                get_parameter_value(
-                    ParameterKeys.FARMING_EXPECTED_JOKER_PERCENT, cache=cache
-                )
+        shares_by_week = [
+            cls.get_delivered_shares(
+                delivery_week,
+                {product_ids[p] for p in np.nonzero(content_matrix[w].any(axis=1))[0]},
+                cache,
             )
-            / HUNDRED
+            for w, delivery_week in enumerate(weeks)
+        ]
+        location_ids = sorted(
+            {location_id for shares in shares_by_week for (location_id, _) in shares}
         )
+        share_matrix = cls.build_share_matrix(shares_by_week, location_ids, product_ids)
+        if planning_basis == FARMING_PLANNING_BASIS_CAPACITY:
+            capacity_matrix = cls.build_capacity_matrix(
+                weeks, product_ids, contents, share_matrix, cache
+            )
+        else:
+            capacity_matrix = np.ones((len(weeks), len(product_ids)))
+        week_factors = cls.build_week_factors(weeks, cache)
 
-        entries = []
-        for delivery_week in cls.get_delivery_weeks(start_date, end_date, cache):
-            by_type = cls.get_raw_demand_by_type(delivery_week, cache)
-            if planning_basis == FARMING_PLANNING_BASIS_CAPACITY:
-                factors = cls.get_capacity_factors(
-                    {type_id for (_, type_id) in by_type}, delivery_week, cache
-                )
-            else:
-                factors = {}
-            quantities: dict[tuple[str, str], Decimal] = defaultdict(Decimal)
-            for (key, type_id), quantity in by_type.items():
-                quantities[key] += quantity * factors.get(type_id, Decimal(1))
-
-            week_factor = safety_factor
-            if not cls.are_jokers_known_for_week(delivery_week):
-                week_factor *= expected_joker_factor
-
-            for (location_id, crop_id), quantity in sorted(quantities.items()):
-                if pickup_location_id is not None and location_id != pickup_location_id:
-                    continue
-                entries.append(
-                    DemandEntry(
-                        year=delivery_week.year,
-                        week=delivery_week.week,
-                        delivery_date=delivery_week.delivery_date,
-                        pickup_location_id=location_id,
-                        crop_id=crop_id,
-                        quantity=(quantity * week_factor).quantize(Decimal("0.001")),
-                    )
-                )
-        return entries
+        values = np.einsum(
+            "wlp,wp,wpc,w->wlc",
+            share_matrix,
+            capacity_matrix,
+            content_matrix,
+            week_factors,
+        )
+        return DemandTensor(
+            weeks=weeks, location_ids=location_ids, crop_ids=crop_ids, values=values
+        )
 
     @classmethod
     def get_delivery_weeks(
@@ -137,38 +132,129 @@ class ShareDemandService:
         return weeks
 
     @classmethod
-    def get_raw_demand_by_type(
-        cls, delivery_week: DeliveryWeek, cache: dict
-    ) -> dict[tuple[tuple[str, str], str], Decimal]:
-        """Demand keyed by ((pickup location id, crop id), product type id), before any factor."""
-        delivery_date = delivery_week.delivery_date
-        contents_by_product = cls.get_share_contents_by_product(delivery_date)
-        if not contents_by_product:
-            return {}
-
-        result: dict[tuple[tuple[str, str], str], Decimal] = defaultdict(Decimal)
-        for subscription in cls.get_delivered_subscriptions(
-            delivery_date, set(contents_by_product), cache
-        ):
-            location_id = cls.get_pickup_location_id(subscription, delivery_date, cache)
-            if location_id is None:
-                continue
-            for content in contents_by_product[subscription.product_id]:
-                result[
-                    ((location_id, content.crop_id), subscription.product.type_id)
-                ] += (subscription.quantity * content.quantity_per_share)
-        return result
+    def get_share_contents(
+        cls,
+        start_date: datetime.date,
+        end_date: datetime.date,
+        weeks: list[DeliveryWeek],
+    ) -> list[ShareContent]:
+        if not weeks:
+            return []
+        first = min(start_date, weeks[0].delivery_date)
+        last = max(end_date, weeks[-1].delivery_date)
+        return list(
+            ShareContent.objects.filter(
+                valid_from__lte=last, valid_to__gte=first
+            ).select_related("product")
+        )
 
     @classmethod
-    def get_share_contents_by_product(
-        cls, delivery_date: datetime.date
-    ) -> dict[str, list[ShareContent]]:
-        contents = defaultdict(list)
-        for content in ShareContent.objects.filter(
-            valid_from__lte=delivery_date, valid_to__gte=delivery_date
+    def build_content_matrix(
+        cls,
+        weeks: list[DeliveryWeek],
+        product_ids: list[str],
+        crop_ids: list[str],
+        contents: list[ShareContent],
+    ) -> np.ndarray:
+        """content[w, p, c]: quantity of crop c in one share of product p in week w."""
+        matrix = np.zeros((len(weeks), len(product_ids), len(crop_ids)))
+        product_index = {product_id: i for i, product_id in enumerate(product_ids)}
+        crop_index = {crop_id: i for i, crop_id in enumerate(crop_ids)}
+        for w, delivery_week in enumerate(weeks):
+            for content in contents:
+                if (
+                    content.valid_from
+                    <= delivery_week.delivery_date
+                    <= content.valid_to
+                ):
+                    matrix[
+                        w,
+                        product_index[content.product_id],
+                        crop_index[content.crop_id],
+                    ] += float(content.quantity_per_share)
+        return matrix
+
+    @classmethod
+    def get_delivered_shares(
+        cls, delivery_week: DeliveryWeek, product_ids: set[str], cache: dict
+    ) -> dict[tuple[str, str], int]:
+        """Number of delivered shares keyed by (pickup location id, product id)."""
+        if not product_ids:
+            return {}
+        shares: dict[tuple[str, str], int] = defaultdict(int)
+        delivery_date = delivery_week.delivery_date
+        for subscription in cls.get_delivered_subscriptions(
+            delivery_date, product_ids, cache
         ):
-            contents[content.product_id].append(content)
-        return contents
+            location_id = cls.get_pickup_location_id(subscription, delivery_date, cache)
+            if location_id is not None:
+                shares[(location_id, subscription.product_id)] += subscription.quantity
+        return shares
+
+    @classmethod
+    def build_share_matrix(
+        cls,
+        shares_by_week: list[dict[tuple[str, str], int]],
+        location_ids: list[str],
+        product_ids: list[str],
+    ) -> np.ndarray:
+        """shares[w, l, p]: delivered shares of product p at pickup location l in week w."""
+        matrix = np.zeros((len(shares_by_week), len(location_ids), len(product_ids)))
+        location_index = {location_id: i for i, location_id in enumerate(location_ids)}
+        product_index = {product_id: i for i, product_id in enumerate(product_ids)}
+        for w, shares in enumerate(shares_by_week):
+            for (location_id, product_id), quantity in shares.items():
+                matrix[w, location_index[location_id], product_index[product_id]] = (
+                    quantity
+                )
+        return matrix
+
+    @classmethod
+    def build_capacity_matrix(
+        cls,
+        weeks: list[DeliveryWeek],
+        product_ids: list[str],
+        contents: list[ShareContent],
+        share_matrix: np.ndarray,
+        cache: dict,
+    ) -> np.ndarray:
+        """capacity[w, p]: factor from today's subscriptions to the planned capacity."""
+        type_by_product = {
+            content.product_id: content.product.type_id for content in contents
+        }
+        matrix = np.ones((len(weeks), len(product_ids)))
+        for w, delivery_week in enumerate(weeks):
+            delivered = np.nonzero(share_matrix[w].any(axis=0))[0]
+            type_ids = {type_by_product[product_ids[p]] for p in delivered}
+            factors = cls.get_capacity_factors(type_ids, delivery_week, cache)
+            for p in delivered:
+                matrix[w, p] = float(factors[type_by_product[product_ids[p]]])
+        return matrix
+
+    @classmethod
+    def build_week_factors(cls, weeks: list[DeliveryWeek], cache: dict) -> np.ndarray:
+        """week[w]: safety margin, and the expected jokers while none are known yet."""
+        safety_factor = 1 + float(
+            get_parameter_value(
+                ParameterKeys.FARMING_SAFETY_MARGIN_PERCENT, cache=cache
+            )
+        ) / float(HUNDRED)
+        expected_joker_factor = 1 - float(
+            get_parameter_value(
+                ParameterKeys.FARMING_EXPECTED_JOKER_PERCENT, cache=cache
+            )
+        ) / float(HUNDRED)
+        return np.array(
+            [
+                safety_factor
+                * (
+                    1
+                    if cls.are_jokers_known_for_week(delivery_week)
+                    else expected_joker_factor
+                )
+                for delivery_week in weeks
+            ]
+        )
 
     @classmethod
     def get_delivered_subscriptions(
