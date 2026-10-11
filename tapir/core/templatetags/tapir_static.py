@@ -2,6 +2,7 @@ from urllib.parse import quote, urljoin
 
 from django import template
 from django.apps import apps
+from django.urls import reverse
 from django.utils.encoding import iri_to_uri
 from django.utils.html import conditional_escape
 
@@ -161,3 +162,15 @@ def do_static(parser, token):
         {% static variable_with_path as varname %}
     """
     return StaticNode.handle_token(parser, token)
+
+
+@register.simple_tag
+def theme_css_url(theme: str) -> str:
+    """URL of the theme stylesheet: rendered from palette.json if the theme has one."""
+    from tapir.core.services.theme_palette_service import ThemePaletteService
+
+    if ThemePaletteService.has_palette(theme):
+        url = reverse("core:theme_css", args=[theme])
+    else:
+        url = StaticNode.handle_simple(f"core/themes/{theme}/css/custom.css")
+    return f"{url}?v={settings.TAPIR_VERSION}"

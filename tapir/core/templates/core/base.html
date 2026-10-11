@@ -21,7 +21,7 @@
               href="{% static 'core/css/selectize.default.min.css' %}" />
         {% get_parameter_value_tag "organisation.theme" cache as theme %}
         <link rel="stylesheet"
-              href="{% static 'core/themes/'|add:theme|add:'/css/custom.css' %}" />
+              href="{% theme_css_url theme %}" />
         <link rel="shortcut icon"
               type="image/png"
               href="{% static 'core/themes/'|add:theme|add:'/favicon.ico' %}" />

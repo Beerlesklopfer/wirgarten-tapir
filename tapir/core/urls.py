@@ -3,9 +3,15 @@ from django.urls import path
 from tapir.core.views import general
 from tapir.core.views import mailing_lists
 from tapir.core.views import member_extra_emails
+from tapir.core.views import theme
 
 app_name = "core"
 urlpatterns = [
+    path(
+        "theme/<slug:theme>.css",
+        theme.ThemeCssView.as_view(),
+        name="theme_css",
+    ),
     path(
         "api/get_theme",
         general.GetThemeView.as_view(),

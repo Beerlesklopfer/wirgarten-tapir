@@ -16,7 +16,7 @@
           type="image/png"
           href="{% static 'core/themes/'|add:theme|add:'/favicon.ico' %}" />
     <link rel="stylesheet"
-          href="{% static 'core/themes/'|add:theme|add:'/css/custom.css' %}" />
+          href="{% theme_css_url theme %}" />
     {% javascript_environment_variables %}
     {% vite_hmr_client %}
     {% vite_react_refresh %}

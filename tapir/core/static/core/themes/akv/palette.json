@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "primary": "#267c1d",
+    "secondary": "#bd4a55",
+    "platinum": "#e9e7e5",
+    "active": "#cfe8c9",
+    "text": "#000000",
+    "step": "#006633"
+  },
+  "apps": {
+    "members": { "accent": "#bd4a55" },
+    "farming": { "accent": "#267c1d" }
+  },
+  "features": {
+    "typography": true,
+    "buttons": true,
+    "tables": true,
+    "widgets": true
+  }
+}
