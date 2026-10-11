@@ -1,12 +1,13 @@
 # Roadmap Anbau-App
 
-> **Abstract:** Die Anbau-App entsteht in sieben Meilensteinen mit zusammen rund 50
+> **Abstract:** Die Anbau-App entsteht in sieben Meilensteinen mit zusammen rund 55
 > Personentagen. Jeder Meilenstein endet mit einer gemeinsamen Abnahme auf einer installierten
 > Paket-Instanz. M0 (App-Rahmen) und M1 (Stammdaten und Bedarf) sind umgesetzt und warten auf
 > die Abnahme. Danach folgt die Satzplanung (M2). Sie rechnet mit NumPy-Matrizen und bewertet jede
 > Frucht mit einer Risikomatrix. Zu jeder Frucht gehört außerdem Kulturwissen für den
 > Gärtner: Steckbrief, Nachbarn, Schaderreger, biologische und andere Gegenmaßnahmen. Den größten Block bildet M3 mit Flächen,
-> Fruchtfolge und der Visualisierung aus Hearth-Screens samt Beet-Editor. Aufgaben (M4) und
+> Fruchtfolge und der Visualisierung aus Hearth-Screens samt Beet-Editor. Aufgaben mit ihrer Verteilung auf die Helfer und das
+> Arbeitsstunden-Konto der Mitglieder (M4) und
 > Ernte mit Waagen-API (M5) bauen darauf auf; mit dem Cockpit und dem Release (M6) ist das MVP
 > fertig. Ein Bewässerungs- bzw. SPS-Meilenstein ist bewusst nicht vorgesehen.
 
@@ -17,7 +18,7 @@ flowchart LR
     M0["M0 Fundament<br>≈5 PT"]:::done --> M1["M1 Stammdaten & Bedarf<br>≈5 PT"]:::review
     M1 --> M2["M2 Satzplanung, Risiko,<br>Kulturwissen & Saatgut<br>≈11 PT"]:::next
     M2 --> M3["M3 Flächen, Fruchtfolge,<br>Hearth-Visualisierung<br>≈16 PT"]:::todo
-    M3 --> M4["M4 Aufgaben & mobiles Feld<br>≈5 PT"]:::todo
+    M3 --> M4["M4 Aufgaben, Verteilung,<br>Arbeitsstunden & mobiles Feld<br>≈10 PT"]:::todo
     M3 --> M5["M5 Ernte, Kalibrierung & Waagen-API<br>≈5 PT"]:::todo
     M4 --> M6["M6 Cockpit & Release<br>≈3 PT"]:::todo
     M5 --> M6
@@ -55,7 +56,7 @@ gantt
     M3 Beet-Editor                         :m3c, after m3b, 6d
     M3 Flächenplan                         :m3d, after m3b, 2d
     section Feld
-    M4 Aufgaben und mobiles Feld           :m4, after m3d, 5d
+    M4 Aufgaben, Verteilung, Stunden      :m4, after m3d, 10d
     M5 Ernte, Kalibrierung, Waagen-API     :m5, after m3d, 5d
     section Abschluss
     M6 Cockpit und Release                 :m6, after m4, 3d
@@ -293,16 +294,47 @@ flowchart TB
     G -.->|Alpha| O
 ```
 
-## M4 – Aufgaben und mobiles Feld (≈5 PT)
+## M4 – Aufgaben, Verteilung, Arbeitsstunden und mobiles Feld (≈10 PT)
+
+Die Anbau-App verwaltet Aufgaben und deren Verteilung. Auch das ist eine Verteilungsfrage:
+Aufgaben × Helfer × Tage. Wobei jemand helfen möchte und was seine Stärken sind, legt das
+Mitglied selbst in seinen Stammdaten fest (Karte „Mithelfen“ im Mitgliederbereich). Die
+Verteilung berücksichtigt das, dazu Verfügbarkeit, offenes Stundensoll und faire Auslastung.
+
+```mermaid
+flowchart LR
+    AP["Anbauplan<br>Sätze"] --> TG["TaskGenerator<br>Aufgaben mit Aufwand<br>und Zeitfenster"]
+    M["manuelle Aufgaben"] --> TG
+    TG --> W["Arbeitsbedarf je Woche<br>W[w, Aufgabentyp]"]
+    H["Mitglieder-Stammdaten „Mithelfen“<br>Interessen, Stärken,<br>Zeiten, Wochenstunden"] --> V
+    TG --> V{"Verteilung<br>CP-SAT: Fähigkeit passt,<br>Fälligkeit, Tageskapazität,<br>faire Auslastung"}
+    V --> VS["Vorschlag"]
+    VS -->|"Leitung bestätigt<br>oder verschiebt"| K["Kanban-Board"]
+    K -->|"Helfer übernimmt selbst"| K
+    W --> R["Risiko Arbeitsspitze"]
+    V --> HM["Auslastung<br>Helfer × Woche"]
+    K -->|"erledigt, Zeit bestätigt"| WE["Arbeitsstunden-Konto<br>Ist"]
+    S["Soll aus Mitgliedsdaten<br>Verträge, Mitgliedschaft,<br>Befreiungen"] --> SA{"Saldo zum Stichtag"}
+    WE --> SA
+    SA -->|"erfüllt"| OK["fertig, ggf. Übertrag"]
+    SA -->|"fehlen Stunden"| BAR["Ausgleichszahlung<br>Stunden × Satz<br>über Lastschrift"]
+```
+
 
 | AP | Inhalt |
 |---|---|
 | 4.1 | Aufgabentyp und Aufgabe; `TaskGenerator` erzeugt Saat-, Pflanz- und Ernteaufgaben aus den Sätzen (idempotent) |
 | 4.2 | Seite „Aufgaben“ als **Kanban-Board** für Helfer: Offen → In Arbeit → Erledigt, Drag & Drop, Helfer übernehmen freigegebene Aufträge selbst; Kalenderansicht für die Planung |
 | 4.3 | Mobile Seite „Feld“: „Heute“ abhaken, Zeit erfassen, Beet antippen im Hearth-Ausschnitt |
+| 4.4 | **Aufgabenverteilung** auf Basis der erweiterten Mitglieder-Stammdaten „Mithelfen“: Das Mitglied pflegt selbst, wobei es helfen möchte, seine Stärken und Zeiten (Helfer ohne Mitgliedschaft möglich); `TaskDistributionService` schlägt die Zuordnung vor (OR-Tools CP-SAT), die Leitung bestätigt; Auslastungs-Heatmap Helfer × Woche, Warnung bei Überlast; Mail an Helfer bei Zuweisung |
+| 4.5 | **Arbeitsstunden-Konto**: Soll aus den Mitgliedsdaten (je Mitglied bzw. je Anteil, Befreiungen), Ist aus erledigten Aufgaben oder manuell; Saldo im Mitgliederbereich, Erinnerung; fehlende Stunden werden zum Stichtag **in bar abgegolten** (Ausgleichszahlung über die normale Lastschrift) |
 
-**Abnahme:** Auf dem Handy wird eine Aufgabe am Beet erledigt; sie ist danach im Plan und im
-Cockpit sichtbar.
+**Abnahme:**
+- Auf dem Handy wird eine Aufgabe am Beet erledigt; sie ist danach im Plan und im Cockpit sichtbar.
+- Für eine Woche mit 20 Aufgaben und 4 Helfern entsteht ein Verteilungsvorschlag, der die
+  Interessen, Stärken und Verfügbarkeiten einhält und niemanden überlastet.
+- Ein Mitglied mit 6 von 10 Pflichtstunden erhält zum Stichtag eine Ausgleichszahlung über
+  4 × Stundensatz, die in der nächsten Lastschrift erscheint.
 
 ## M5 – Ernte, Kalibrierung und Waagen-API (≈5 PT)
 

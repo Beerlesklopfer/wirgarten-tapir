@@ -102,6 +102,27 @@ anpassen** erhöhen. Senken geht nur über das Team.
   Bestätigung alle Mails mit.
 - **Mail-Abos** und **Mailing-Listen**: Newsletter an- und abbestellen.
 
+## Mithelfen und Arbeitsstunden (geplant)
+
+Wenn deine Solawi die Anbau-App nutzt, bekommt der Mitgliederbereich eine Karte **Mithelfen**:
+
+- Du legst selbst fest, **wobei du helfen möchtest** (z. B. Ernte, Pflanzen, Verteilung) und
+  **was deine Stärken sind**, dazu, wann du Zeit hast.
+- Passende Aufgaben werden dir vorgeschlagen oder zugewiesen; du kannst freigegebene Aufgaben
+  auch selbst übernehmen.
+- Gibt es bei deiner Solawi Pflichtstunden, siehst du dein **Arbeitsstunden-Konto**: Soll,
+  geleistete Stunden und Rest. Fehlende Stunden werden zum Stichtag **in bar abgegolten**; der
+  Betrag erscheint dann in deinen Zahlungen.
+
+```mermaid
+flowchart LR
+    P["Mithelfen<br>Interessen, Stärken, Zeiten"] --> A["passende Aufgaben"]
+    A --> E["erledigt, Zeit bestätigt"]
+    E --> K["Arbeitsstunden-Konto"]
+    K -->|Soll erfüllt| OK["fertig"]
+    K -->|Stunden fehlen| G["Ausgleichszahlung<br>mit der Lastschrift"]
+```
+
 ## Warteliste und Brot
 
 - Stehst du auf der Warteliste, zeigt eine Karte deine Wünsche. Ändern geht per E-Mail an das

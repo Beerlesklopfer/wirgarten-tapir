@@ -2,7 +2,9 @@
 
 > **Kurz gesagt:** Die Anbau-App ist der Arbeitsbereich für das Gärtnerei-Team. Sie zeigt, wie
 > viel Gemüse jede Woche für die Anteile gebraucht wird – direkt aus den Verträgen in Tapir,
-> ohne Listen abzutippen. Oben links wechseln Sie zwischen „Mitglieder“ und „Anbau“. Heute
+> ohne Listen abzutippen. Außerdem verwaltet sie die Aufgaben und deren Verteilung auf die
+> Helfer – nach dem, was die Mitglieder selbst als Interessen und Stärken angeben – und führt das
+> Arbeitsstunden-Konto. Oben links wechseln Sie zwischen „Mitglieder“ und „Anbau“. Heute
 > nutzbar: Kulturen und Familien pflegen und den Wochenbedarf ansehen. Weitere Teile (Anbauplan,
 > Saatgut, Flächen, Aufgaben, Ernte) kommen Schritt für Schritt dazu.
 
@@ -16,7 +18,8 @@ flowchart LR
     B --> P["Anbauplan<br>(kommt)"]
     P --> S["Saatgut<br>(kommt)"]
     P --> F["Flächenplan<br>(kommt)"]
-    F --> A["Aufgaben & Ernte<br>(kommt)"]
+    F --> A["Aufgaben & Verteilung<br>auf die Helfer<br>(kommt)"]
+    A --> E["Ernte<br>(kommt)"]
 ```
 
 ## Seiten
@@ -27,7 +30,7 @@ flowchart LR
 | Planung | [Anteilsinhalt & Bedarf](Handbuch-Anbau-Bedarf) | Festlegen, was in einem Anteil steckt; Bedarf je Woche ansehen und exportieren | ja |
 | Planung | Anbauplan, Saatgut | Sätze im Gantt-Diagramm planen und verschieben, Saatgut bestellen | später |
 | Flächen | Flächenplan, Visualisierung | Beete belegen, Acker-Grafik | später |
-| Feld | Aufgaben, Feld (mobil), Ernte | Aufträge für Helfer als Kanban-Board (Offen → In Arbeit → Erledigt), Ernte erfassen | später |
+| Feld | Aufgaben, Feld (mobil), Ernte | Aufgaben anlegen und verteilen (Vorschlag nach Interessen und Stärken der Mitglieder, Verfügbarkeit und Auslastung), Arbeitsstunden-Konto, Aufträge für Helfer als Kanban-Board (Offen → In Arbeit → Erledigt), Ernte erfassen | später |
 | Stammdaten | [Kulturen & Familien](Handbuch-Anbau-Stammdaten) | Gemüsearten, Sorten und Pflanzenfamilien pflegen | ja |
 
 Seiten, die noch nicht fertig sind, zeigen den Hinweis „In Arbeit“ mit dem geplanten
