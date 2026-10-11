@@ -123,6 +123,24 @@
         "attributes": {}
       },
       {
+        "id": "a402863b-9373-47b7-9e76-7406c3da64bb",
+        "name": "farming.view",
+        "description": "",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "9cefa2cd-b1c8-45e9-a043-636965ebeed1",
+        "attributes": {}
+      },
+      {
+        "id": "2ddf47e1-186e-402d-95a4-f6a66dcc06a8",
+        "name": "farming.manage",
+        "description": "",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "9cefa2cd-b1c8-45e9-a043-636965ebeed1",
+        "attributes": {}
+      },
+      {
         "id": "1295fc63-472a-49fa-8e8c-9a0dac509e9c",
         "name": "coop.manage",
         "description": "",
@@ -417,7 +435,9 @@
         "coop.manage",
         "payments.manage",
         "coop.view",
-        "email.manage"
+        "email.manage",
+        "farming.view",
+        "farming.manage"
       ],
       "clientRoles": {},
       "subGroups": []

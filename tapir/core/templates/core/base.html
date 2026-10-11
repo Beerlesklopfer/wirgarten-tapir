@@ -41,7 +41,8 @@
         {% vite_react_refresh %}
         {% block head %}{% endblock %}
     </head>
-    <body>
+    {% active_app as current_app %}
+    <body data-app="{{ current_app.key|default:'none' }}">
         <div id="page-content">
             <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top shadow px-3">
                 <span class="navbar-brand">
@@ -49,6 +50,7 @@
                          height="30"
                          src="{% static 'core/themes/'|add:theme|add:'/images/Logo_white.webp' %}">
                 </span>
+                {% app_switcher %}
                 {% if request.user.is_authenticated %}
                     <div style="width: 100%; display: flex; justify-content: space-between">
                         <a class="text-light nav-link" style="white-space:nowrap" href="/">{{ request.user.first_name }} {{ request.user.last_name }}</a>
@@ -68,7 +70,7 @@
             {% include 'wirgarten/generic/modal/form-modal.html' %}
             {% include 'wirgarten/generic/modal/confirmation-modal.html' %}
             <div class="container-fluid" style="padding-right:1em; padding-left:1em;">
-                {% if perms.coop.view %}
+                {% if current_app %}
                     <nav id="sidebar" class="bg-light sidebar custom-sidebar">
                         <div class="sidebar-sticky">
                             {% block sidebar %}
@@ -79,7 +81,7 @@
                 {% endif %}
                 <main id="main-content"
                       role="main"
-                      {% if perms.coop.view %}style="margin-left:4em;"{% endif %}>
+                      {% if current_app %}style="margin-left:4em;"{% endif %}>
                     {% bootstrap_messages %}
                     {% block content %}{% endblock %}
                 </main>

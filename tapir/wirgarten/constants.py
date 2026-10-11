@@ -47,6 +47,7 @@ class ParameterCategory:
     TEST = "Tests"
     TRIAL_PERIOD = "Probezeit"
     BAKERY = "Bäckerei"
+    FARMING = "Anbau"
 
 
 HTML_ALLOWED_TEXT = "HTML erlaubt"
@@ -91,3 +92,7 @@ class Permission:
 
     class Email:
         MANAGE = "email.manage"
+
+    class Farming:
+        VIEW = "farming.view"
+        MANAGE = "farming.manage"

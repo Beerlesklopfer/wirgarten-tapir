@@ -24,6 +24,9 @@ from tapir.wirgarten.parameter_definitions.parameter_definitions_delivery import
 from tapir.wirgarten.parameter_definitions.parameter_definitions_emails import (
     ParameterDefinitionsEmails,
 )
+from tapir.wirgarten.parameter_definitions.parameter_definitions_farming import (
+    ParameterDefinitionsFarming,
+)
 from tapir.wirgarten.parameter_definitions.parameter_definitions_jokers import (
     ParameterDefinitionsJokers,
 )
@@ -98,6 +101,7 @@ class ParameterDefinitions(TapirParameterDefinitionImporter):
             importer=self
         )
         ParameterDefinitionsBakery.define_all_parameters_bakery(importer=self)
+        ParameterDefinitionsFarming.define_all_parameters_farming(importer=self)
 
     def parameter_definition(
         self,

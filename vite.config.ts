@@ -98,6 +98,10 @@ export default defineConfig(() => {
             INPUT_DIR,
             "/bakery/entries/weekly_plan_breads_entry.tsx",
           ),
+          farming_cockpit: join(
+            INPUT_DIR,
+            "/farming/entries/cockpit_entry.tsx",
+          ),
         },
       },
     },

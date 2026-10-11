@@ -6,6 +6,7 @@ from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
 from tapir.configuration.parameter import get_parameter_value
+from tapir.core.app_switcher import get_active_app, get_available_apps
 from tapir.core.models import SidebarLinkGroup
 from tapir.subscriptions.views.confirmations import (
     MemberDataToConfirmApiView,
@@ -18,6 +19,22 @@ from tapir.wirgarten.parameter_keys import ParameterKeys
 from tapir.wirgarten.utils import is_debug_instance, legal_status_is_association
 
 register = template.Library()
+
+
+@register.simple_tag(takes_context=True)
+def active_app(context):
+    return get_active_app(context["request"], cache=context.get("cache", {}))
+
+
+@register.inclusion_tag("core/app_switcher.html", takes_context=True)
+def app_switcher(context):
+    request = context["request"]
+    cache = context.get("cache", {})
+    current = get_active_app(request, cache=cache)
+    return {
+        "apps": get_available_apps(request, cache=cache),
+        "active_key": current.key if current else None,
+    }
 
 
 @register.inclusion_tag("core/sidebar_links.html", takes_context=True)

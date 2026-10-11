@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "django_drf_filepond",
     "tapir_mail",
     "tapir.bakery",
+    "tapir.farming",
     "tapir.core",
     "tapir.log",
     "tapir.utils",

@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% load farming %}
+{% load configuration %}
+{% load django_vite %}
+{% block title %}
+    Anbau - {% get_parameter_value_tag "wirgarten.site.name" cache %}
+{% endblock title %}
+{% block head %}
+    {% block farming_entry %}{% endblock farming_entry %}
+{% endblock head %}
+{% block sidebar %}
+    {% farming_sidebar_links %}
+{% endblock sidebar %}
+{% block content %}
+    {% csrf_token %}
+    <div id="farming-root" data-csrf-token="{{ csrf_token }}"></div>
+{% endblock content %}

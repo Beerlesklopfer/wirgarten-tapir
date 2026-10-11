@@ -284,6 +284,10 @@ class ParameterKeys:
         f"{PREFIX}.emails.bcc_mail_module_transactional_mails"
     )
     BAKERY_ENABLED = f"{PREFIX}.bakery.enabled"
+    FARMING_ENABLED = f"{PREFIX}.farming.enabled"
+    FARMING_PLANNING_BASIS = f"{PREFIX}.farming.planning_basis"
+    FARMING_SAFETY_MARGIN_PERCENT = f"{PREFIX}.farming.safety_margin_percent"
+    FARMING_EXPECTED_JOKER_PERCENT = f"{PREFIX}.farming.expected_joker_percent"
     BAKERY_BAKING_DAY_BEFORE_DELIVERY_DAY = (
         f"{PREFIX}.bakery.baking_day_before_delivery_day"
     )

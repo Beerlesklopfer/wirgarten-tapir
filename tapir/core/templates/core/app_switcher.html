@@ -1,0 +1,12 @@
+{% if apps|length > 1 %}
+    <div class="btn-group app-switcher me-3" role="group" aria-label="App wechseln">
+        {% for app in apps %}
+            <a href="{{ app.url }}"
+               class="btn btn-sm d-flex align-items-center gap-1 {% if app.key == active_key %}btn-light active{% else %}btn-outline-light{% endif %}"
+               {% if app.key == active_key %}aria-current="page"{% endif %}>
+                <span class="material-icons" style="font-size: 18px">{{ app.material_icon }}</span>
+                <span class="d-none d-md-inline">{{ app.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
