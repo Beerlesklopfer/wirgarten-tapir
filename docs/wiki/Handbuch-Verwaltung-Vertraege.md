@@ -7,6 +7,8 @@
 
 ## Zeichnungen und Kündigungen bestätigen
 
+![Zeichnungen und Kündigungen](images/verwaltung-zeichnungen-kuendigungen.png)
+
 ```mermaid
 flowchart TD
     N["Neue Bestellung<br>(Wizard, Mitgliederbereich, Warteliste)"] --> L["Zeichn. und Künd.<br>Zähler im Menü"]
@@ -25,6 +27,8 @@ flowchart TD
 - Widerrufen geht nur für künftige Zeichnungen; Kündigungen lassen sich nicht widerrufen.
 
 ## Vertragsliste
+
+![Vertragsliste](images/verwaltung-vertraege.png)
 
 **Filter:** Vertragsperiode, Mitglied, Abholort, Vertragsart, Variante, Mitgliedschafts-Typ,
 dazu „Nur Verträge in der Probezeit“, „Nur beitragsbefreite Verträge“, „Innerhalb der

@@ -8,6 +8,8 @@
 
 Menü: **Anbau → Planung → Anteilsinhalt & Bedarf**.
 
+![Anteilsinhalt und Bedarf](images/anbau-bedarf.png)
+
 ## So entsteht die Zahl in der Tabelle
 
 ```mermaid

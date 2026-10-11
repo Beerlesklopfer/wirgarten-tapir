@@ -7,6 +7,8 @@
 
 ## Ansicht
 
+![Warteliste](images/verwaltung-warteliste.png)
+
 - Knopf **Warteliste-Eintrag erzeugen** für Anfragen per Telefon oder Mail.
 - Reiter: **Alle**, **Interessent\*innen**, **Bestehende Mitglieder**.
 - Filter: Art der Wünsche, Kategorie, derzeitiger Verteilort, Verteilort-Wunsch,

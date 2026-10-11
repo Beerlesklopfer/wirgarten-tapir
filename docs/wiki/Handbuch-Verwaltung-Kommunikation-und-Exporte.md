@@ -33,6 +33,8 @@ können sich selber ein- und austragen“), Empfänger verwalten, externe Empfä
 
 ## CSV- und PDF-Exporte
 
+![CSV-Exporte](images/verwaltung-csv-exporte.png)
+
 **Administration → CSV-Exports / PDF-Exports**:
 
 ```mermaid

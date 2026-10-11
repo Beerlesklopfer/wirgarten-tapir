@@ -3,7 +3,8 @@
 > **Kurz gesagt:** Hier steht, welches Gemüse Sie anbauen und mit welchen Richtwerten:
 > Kulturzeit, Abstände, Ertrag je Pflanze, Ausfall, Saatgutdaten. Mit **Startsatz importieren**
 > bekommen Sie auf einen Klick 12 Pflanzenfamilien und 47 gängige Kulturen, die Sie dann an Ihren
-> Betrieb anpassen. Pflanzenfamilien bestimmen später die Fruchtfolge.
+> Betrieb anpassen. Die App unterstützt Folgeanbauten und warnt, wenn eine Folgefrucht
+> schädlich ist.
 
 Menü: **Anbau → Stammdaten → Kulturen & Familien**. Bearbeiten erfordert die Rolle
 *farming.manage*.
@@ -25,6 +26,8 @@ also nicht verloren. Sie können den Import gefahrlos mehrfach ausführen.
 
 ## Reiter „Kulturen“
 
+![Kulturen](images/anbau-kulturen.png)
+
 Die Tabelle zeigt Farbe, Name, Familie, Anbauverfahren, Anzucht, Zeit bis zur Ernte,
 Erntedauer, Abstände und Ertrag. Über **Suchen…** filtern Sie nach Namen.
 
@@ -45,13 +48,35 @@ Erntedauer, Abstände und Ertrag. Über **Suchen…** filtern Sie nach Namen.
 | Lagerkultur | Wird nach der Ernte noch wochenlang ausgeliefert (z. B. Kartoffeln) | nein |
 | Aktiv | Inaktive Kulturen tauchen in Auswahllisten nicht mehr auf | ja |
 
+![Kultur bearbeiten](images/anbau-kultur-bearbeiten.png)
+
 **Sorten:** Im selben Fenster, unten, nach dem ersten Speichern. Name und Lieferant eintragen,
 **+ Sorte** klicken.
 
 ## Reiter „Familien“
 
+![Pflanzenfamilien](images/anbau-familien.png)
+
 Name, botanischer Name, Anbaupause in Jahren und Farbe. Die Anbaupause sagt, wie viele Jahre
 auf einem Beet keine Kultur derselben Familie stehen soll.
+
+## Folgeanbau und Fruchtfolge
+
+Auf einem Beet können in einer Saison mehrere Kulturen nacheinander stehen (Vor-, Haupt- und
+Nachkultur). Die App prüft jede Folge und warnt:
+
+```mermaid
+flowchart LR
+    V["Vorfrucht<br>z. B. Kartoffel"] --> F{"Folgefrucht<br>verträglich?"}
+    F -->|gut| G["grün<br>z. B. Feldsalat"]
+    F -->|neutral| N["ohne Hinweis"]
+    F -->|schädlich| S["rote Warnung mit Grund<br>z. B. gleiche Familie,<br>gemeinsame Krankheiten"]
+```
+
+Geprüft werden die Anbaupause der Familie, die Verträglichkeit von Vorfrucht und Folgefrucht
+(z. B. gemeinsame Schaderreger, Nährstoffbedarf) und Überschneidungen auf demselben Beet. Die
+Verträglichkeit wird bei Familien oder einzelnen Kulturen gepflegt. Pflege und Prüfung kommen
+mit der Anbauplanung und dem Flächenplan (siehe [Roadmap](Development-Anbau-Roadmap)).
 
 ## Löschen
 

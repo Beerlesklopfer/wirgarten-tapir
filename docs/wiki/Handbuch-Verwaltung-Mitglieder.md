@@ -7,6 +7,8 @@
 
 ## Mitgliederliste
 
+![Mitgliederliste](images/verwaltung-mitglieder.png)
+
 **Filter:** Suche (Vorname, Nachname, E-Mail, Mitgliedsnummer – auch „0017“; mehrere Wörter
 müssen alle passen), Abholort, Verträge verlängert, Email verifiziert, Mitgliedschafts-Typ,
 Sortierung.
@@ -40,6 +42,8 @@ flowchart LR
 | **Mitglied löschen** | Löscht auch Verträge, Zahlungen und Historie – nur bei Fehlern |
 
 ## Mitgliederbereich als Admin
+
+![Mitgliederbereich aus Admin-Sicht](images/verwaltung-mitglied-detail.png)
 
 Sie sehen dieselben Karten wie das Mitglied (siehe
 [Mitgliederbereich](Handbuch-Mitgliederbereich)), dazu:

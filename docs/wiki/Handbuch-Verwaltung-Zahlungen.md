@@ -18,6 +18,8 @@ flowchart LR
 
 ## Lastschrift
 
+![Lastschrift](images/verwaltung-lastschrift.png)
+
 **Administration → Lastschrift**, Karte „Zahlungseingang“:
 
 - Tabelle je Export: Monat, erstellt am, Typ (Verträge oder Genossenschaftsanteile), Anzahl,
@@ -30,6 +32,8 @@ flowchart LR
   nicht umkehrbar, die alten Dateien gehen verloren.
 
 ## Gutschriften
+
+![Gutschriften](images/verwaltung-gutschriften.png)
 
 **Administration → Gutschriften**:
 

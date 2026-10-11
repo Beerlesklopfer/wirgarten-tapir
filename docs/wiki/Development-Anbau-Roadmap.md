@@ -1,10 +1,11 @@
 # Roadmap Anbau-App
 
-> **Abstract:** Die Anbau-App entsteht in sieben Meilensteinen mit zusammen rund 47
+> **Abstract:** Die Anbau-App entsteht in sieben Meilensteinen mit zusammen rund 50
 > Personentagen. Jeder Meilenstein endet mit einer gemeinsamen Abnahme auf einer installierten
 > Paket-Instanz. M0 (App-Rahmen) und M1 (Stammdaten und Bedarf) sind umgesetzt und warten auf
 > die Abnahme. Danach folgt die Satzplanung (M2). Sie rechnet mit NumPy-Matrizen und bewertet jede
-> Frucht mit einer Risikomatrix. Den größten Block bildet M3 mit Flächen,
+> Frucht mit einer Risikomatrix. Zu jeder Frucht gehört außerdem Kulturwissen für den
+> Gärtner: Steckbrief, Nachbarn, Schaderreger, biologische und andere Gegenmaßnahmen. Den größten Block bildet M3 mit Flächen,
 > Fruchtfolge und der Visualisierung aus Hearth-Screens samt Beet-Editor. Aufgaben (M4) und
 > Ernte mit Waagen-API (M5) bauen darauf auf; mit dem Cockpit und dem Release (M6) ist das MVP
 > fertig. Ein Bewässerungs- bzw. SPS-Meilenstein ist bewusst nicht vorgesehen.
@@ -14,7 +15,7 @@
 ```mermaid
 flowchart LR
     M0["M0 Fundament<br>≈5 PT"]:::done --> M1["M1 Stammdaten & Bedarf<br>≈5 PT"]:::review
-    M1 --> M2["M2 Satzplanung, Risiko & Saatgut<br>≈8 PT"]:::next
+    M1 --> M2["M2 Satzplanung, Risiko,<br>Kulturwissen & Saatgut<br>≈11 PT"]:::next
     M2 --> M3["M3 Flächen, Fruchtfolge,<br>Hearth-Visualisierung<br>≈16 PT"]:::todo
     M3 --> M4["M4 Aufgaben & mobiles Feld<br>≈5 PT"]:::todo
     M3 --> M5["M5 Ernte, Kalibrierung & Waagen-API<br>≈5 PT"]:::todo
@@ -47,7 +48,7 @@ gantt
     M0 App-Rahmen, Rechte, Paletten        :done, m0, 0, 5d
     M1 Stammdaten und Bedarf               :active, m1, after m0, 5d
     section Planung
-    M2 Satzplanung, Risiko, Saatgut       :m2, after m1, 8d
+    M2 Satzplanung, Risiko, Wissen       :m2, after m1, 11d
     section Flächen
     M3 Modelle, Fruchtfolge, Hearth-Import :m3a, after m2, 5d
     M3 Anzeige und Overlay                 :m3b, after m3a, 3d
@@ -105,6 +106,57 @@ Krankheit, Wildverbiss oder Arbeitsspitzen. Für jeden Faktor stehen je Kulturph
 Jungpflanze, Wachstum, Ernte) und Monat die Eintrittswahrscheinlichkeit und der Ertragsverlust.
 Aus Ertragsprofil und Erfolgswahrscheinlichkeit ergibt sich für jeden Satz ein erwarteter Ertrag
 mit Band. Mehrere kleine Sätze streuen das Risiko; die Optimierung findet das selbst.
+
+### Kulturwissen: Hierarchie und Pflanzenschutz
+
+Früchte folgen einer Hierarchie: Familie → Art → Sorte. Werte und Wissen werden nach unten
+vererbt, und die untere Ebene darf überschreiben. Eine resistente Sorte senkt zum Beispiel die
+Anfälligkeit für eine Krankheit, die für die ganze Art eingetragen ist.
+
+```mermaid
+erDiagram
+    PlantFamily ||--o{ Crop : "Art"
+    Crop ||--o{ Variety : "Sorte"
+    Crop ||--|| CropProfile : "Steckbrief"
+    Variety |o--o| CropProfile : "überschreibt"
+    Crop }o--o{ Crop : "CompanionPlanting gut/schlecht"
+    Crop }o--o{ Crop : "SuccessionCompatibility Vorfrucht-Folgefrucht"
+    PlantFamily ||--o{ CropPest : "anfällig"
+    Crop ||--o{ CropPest : "anfällig"
+    Variety ||--o{ CropPest : "resistent/anfällig"
+    Pest ||--o{ CropPest : ""
+    Pest ||--o{ PestControl : "bekämpft durch"
+    ControlMeasure ||--o{ PestControl : ""
+    Pest |o--o{ RiskFactor : "geht ins Risiko ein"
+    Crop ||--o{ CropRisk : "Risikomatrix"
+    RiskFactor ||--o{ CropRisk : ""
+    CropProfile {
+        string naehrstoffbedarf "Stark-/Mittel-/Schwachzehrer"
+        string boden
+        decimal ph_von_bis
+        string licht_wasser
+        decimal temperatur_min_opt
+        text anleitung "Aussaat, Pflege, Ernte, Lagerung"
+    }
+    Pest {
+        string art "Schädling, Krankheit, Unkraut, Wild"
+        text schadbild
+        text lebenszyklus
+    }
+    ControlMeasure {
+        string kategorie "biologisch, mechanisch, chemisch-synthetisch"
+        bool oekozulaessig
+        string wirkstoff_oder_nuetzling
+        int wartezeit_tage
+        text anleitung
+    }
+```
+
+Der Gärtner sieht dieses Wissen dort, wo er es braucht: auf der Seite „Kulturwissen“, im
+Hinweis am Beet, in der mobilen Feldansicht und an der Aufgabe, z. B. „Kulturschutznetz
+auflegen“ mit Anleitung. Der Startsatz bringt gängige Schaderreger und Maßnahmen mit, mit
+Schwerpunkt auf biologischen und ökozulässigen Mitteln. Chemisch-synthetische Mittel sind
+deutlich gekennzeichnet.
 
 ### So soll der Anbauplan aussehen (Gantt)
 
@@ -172,7 +224,7 @@ flowchart LR
 - Der Wochenbedarf je Kultur und Depot ist mit Ackervielfalt-Daten plausibel.
 - Der CSV-Export funktioniert.
 
-## M2 – Satzplanung, Risiko und Saatgut (≈8 PT) · als Nächstes
+## M2 – Satzplanung, Risiko, Kulturwissen und Saatgut (≈11 PT) · als Nächstes
 
 | AP | Inhalt |
 |---|---|
@@ -181,6 +233,7 @@ flowchart LR
 | 2.3 | Seite „Anbauplan“ als **Gantt-Chart**: je Satz ein Balken mit Phasen (Anzucht, Pflanzung, Wachstum, Ernte), Termine per Drag verschieben, darunter Deckung und Ertragsband; Satz-Assistent mit Vorschau |
 | 2.4 | `SeedDemandService` (Korn bzw. Gramm über TKG und Keimrate, minus Lager) und Seite „Saatgut“ mit Bestellliste je Lieferant |
 | 2.5 | Planübertrag ins Folgejahr |
+| 2.7 | **Kulturwissen**: Hierarchie Familie → Art → Sorte mit Vererbung; Steckbrief (Nährstoffbedarf, Boden, pH, Licht, Wasser, Temperatur, Anleitung), gute und schlechte Nachbarn, Schaderreger mit Anfälligkeit, Gegenmaßnahmen nach Kategorie (biologisch, mechanisch, chemisch-synthetisch; ökozulässig ja/nein) |
 | 2.6 | Risikomatrix je Frucht (Faktor × Phase × Monat), `CropRiskService`: Erfolgswahrscheinlichkeit über die Zeit integriert, erwarteter Ertrag und Ertragsband, Szenarien für die risikobewusste Planung |
 
 **Abnahme:**
@@ -213,7 +266,7 @@ Erntedauer.
 
 | AP | Inhalt |
 |---|---|
-| 3.1 | Modelle Feld, Beet, Beetbelegung; `CropRotationChecker` (Anbaupause je Familie, Soll-Familien je Feld, Überschneidungen) |
+| 3.1 | Modelle Feld, Beet, Beetbelegung; `CropRotationChecker` mit **Folgeanbauten** (Vor-, Haupt- und Nachkultur) und **Warnung bei schädlicher Folgefrucht** (Anbaupause, Verträglichkeit Vorfrucht → Folgefrucht, gemeinsame Schaderreger, Soll-Familien je Feld, Überschneidungen) |
 | 3.2 | Import und Compiler für Hearth v2. Der Sanitizer verwirft `<script>`, `on*`-Attribute, `foreignObject` und Benutzer-Hashes. Modelle `HearthProject`, `HearthScreen`, `BedShape` |
 | 3.3 | `HearthScreenView`: Grafikebene plus Beet-Overlay (Konva), Zoom und Pan, Alpha-Regler, Hinweis nach 1 s Hover bzw. Long-Press |
 | 3.4a | Editor-Kern: Auswahl, Rechteck, Ellipse, Polygon, Linie, Freihand, Text, Transformieren, Undo/Redo, Kopieren und Array, Tastenkürzel, Speichern |

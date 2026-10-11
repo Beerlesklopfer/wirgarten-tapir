@@ -60,6 +60,8 @@ flowchart LR
 
 ## Dashboard
 
+![Dashboard](images/verwaltung-dashboard.png)
+
 Unter **Administration → Dashboard**:
 
 - Hinweise, falls keine aktive Vertragsperiode oder kein Basis-Produkt existiert.

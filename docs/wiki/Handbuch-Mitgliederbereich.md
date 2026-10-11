@@ -10,6 +10,10 @@ Welche Karten und Knöpfe du siehst, hängt von den Einstellungen deiner Solawi 
 
 ## Die Seite im Überblick
 
+![Mitgliederbereich am Computer](images/mitglied-bereich.png)
+
+<p><img src="images/mitglied-bereich-mobil.png" alt="Mitgliederbereich auf dem Handy" width="260"></p>
+
 ```mermaid
 flowchart TB
     H["Hinweise oben<br>Probezeit, Verlängerung, Bestätigungen"]
@@ -46,6 +50,8 @@ Liefertag stellt deine Solawi ein.
 - Kündigen, Verlängern und Probezeit: siehe [Verträge und Kündigung](Handbuch-Vertraege).
 
 ## Abholung, Joker und Spenden
+
+![Joker verwalten](images/mitglied-joker.png)
 
 - **Abholung** listet die nächsten Lieferungen mit Datum, Produkten und Abholort.
 - Ein **Joker** setzt eine Lieferung aus (z. B. im Urlaub). Standard: bis zu 4 Joker pro Jahr.

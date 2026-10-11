@@ -41,3 +41,5 @@ flowchart LR
 
 Hinweis: Jede Solawi stellt Texte, Fristen und Funktionen selbst ein. Beschrieben sind die
 Standardwerte; bei Ihnen kann einiges anders heißen oder fehlen.
+
+Die Bildschirmfotos stammen aus einer Testinstanz mit erfundenen Beispieldaten (Theme „Test“).

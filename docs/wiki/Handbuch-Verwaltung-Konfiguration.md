@@ -8,6 +8,8 @@
 
 ## Kategorien
 
+![Konfiguration](images/verwaltung-konfiguration.png)
+
 | Kategorie | Typische Einstellungen |
 |---|---|
 | BestellWizard | Warteliste-Modus, Texte und Bilder je Seite |

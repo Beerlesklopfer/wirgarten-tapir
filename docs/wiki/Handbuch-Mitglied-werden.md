@@ -11,6 +11,10 @@ selbst ein. Hier stehen die Standardwerte.
 
 ## Der Weg durch den Wizard
 
+<p><img src="images/wizard-start.png" alt="Willkommen" width="260"> <img src="images/wizard-name.png" alt="Vorname" width="260"> <img src="images/wizard-produkt.png" alt="Anteil kennenlernen" width="260"></p>
+
+_Der Bestell-Wizard auf dem Handy: Start, Vorname, Vorstellung eines Anteils._
+
 ```mermaid
 flowchart TD
     A["Willkommen"] --> B["Vorname"]

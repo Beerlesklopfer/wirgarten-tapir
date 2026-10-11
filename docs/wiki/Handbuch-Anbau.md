@@ -56,6 +56,8 @@ flowchart TD
 
 ## Wechseln zwischen den Apps
 
+![Anbau-App mit Umschalter und eigenem Menü](images/anbau-cockpit.png)
+
 Oben links neben dem Logo sitzt der Umschalter **Mitglieder | Anbau**. Jede App hat ihr eigenes
 Menü links und eine eigene Farbe in der Leiste unter der Kopfzeile – so sehen Sie immer, wo
 Sie gerade sind.

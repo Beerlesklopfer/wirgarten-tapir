@@ -21,6 +21,8 @@ Die **Größe** (M-Anteil-Äquivalent) ist die Währung aller Kapazitäten: Ein 
 
 ## Vertragsperiode
 
+![Vertragsperiode und Produkte](images/verwaltung-produkte.png)
+
 **Administration → Vertragsperiode & Produkte**, Bereich Vertragsperiode:
 
 | Aktion | Hinweis |
@@ -53,6 +55,8 @@ flowchart LR
 ```
 
 ## Abholorte
+
+![Abholorte](images/verwaltung-abholorte.png)
 
 **Administration → Abholorte**:
 
