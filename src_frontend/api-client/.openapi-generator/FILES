@@ -5,6 +5,7 @@ apis/ConfigApi.ts
 apis/CoopApi.ts
 apis/CoreApi.ts
 apis/DeliveriesApi.ts
+apis/FarmingApi.ts
 apis/GenericExportsApi.ts
 apis/PaymentsApi.ts
 apis/PickupLocationsApi.ts
@@ -67,10 +68,13 @@ models/CoopShareTransaction.ts
 models/CountryEnum.ts
 models/Counts.ts
 models/CreateMissingTriggerMailRequest.ts
+models/Crop.ts
+models/CropRequest.ts
 models/CsvExportModel.ts
 models/CsvExportModelRequest.ts
 models/CustomCycleDeliveryWeeksRequest.ts
 models/DayOfWeekEnum.ts
+models/DefaultMethodEnum.ts
 models/Delivery.ts
 models/DeliveryCycleEnum.ts
 models/DeliveryDayAdjustment.ts
@@ -78,6 +82,7 @@ models/DeliveryDayAdjustmentRequest.ts
 models/DeliveryDaysResponse.ts
 models/DeliveryDonation.ts
 models/DeliveryDonationWithCancellationLimit.ts
+models/DemandEntry.ts
 models/DisableLinkSerializerRequest.ts
 models/DispatchStatusEnum.ts
 models/EmailConfiguration.ts
@@ -102,6 +107,8 @@ models/ExtendedProduct.ts
 models/ExtendedProductType.ts
 models/ExtendedProductTypeAndConfig.ts
 models/ExtendedProductTypeRequest.ts
+models/FarmingPickupLocation.ts
+models/FarmingProduct.ts
 models/FuturePaymentsResponse.ts
 models/GetCoopShareTransactionsResponse.ts
 models/GetDatesFromCustomCycleDeliveryWeeksResponse.ts
@@ -110,6 +117,7 @@ models/GroupedEmailDispatch.ts
 models/GrowingPeriod.ts
 models/GrowingPeriodRequest.ts
 models/GrowingPeriodWithDeliveryDayAdjustments.ts
+models/HarvestUnitEnum.ts
 models/Ingredient.ts
 models/IngredientRequest.ts
 models/Joker.ts
@@ -179,6 +187,7 @@ models/PatchedBreadLabelRequest.ts
 models/PatchedBreadListRequest.ts
 models/PatchedBreadSpecificsPerDeliveryDayRequest.ts
 models/PatchedBundledEmailConfigurationRequest.ts
+models/PatchedCropRequest.ts
 models/PatchedCsvExportModelRequest.ts
 models/PatchedEmailConfigurationDispatchRequest.ts
 models/PatchedEmailConfigurationRequest.ts
@@ -193,12 +202,15 @@ models/PatchedMemberExtraEmailUpdateRequestRequest.ts
 models/PatchedMemberProfilePersonalDataRequestRequest.ts
 models/PatchedPdfExportModelRequest.ts
 models/PatchedPickupLocationCapacitiesRequest.ts
+models/PatchedPlantFamilyRequest.ts
 models/PatchedSaveExtendedProductTypeRequest.ts
+models/PatchedShareContentRequest.ts
 models/PatchedStaticSegmentRecipientRequest.ts
 models/PatchedStaticSegmentRequest.ts
 models/PatchedStoredUploadRequest.ts
 models/PatchedTemporaryUploadRequest.ts
 models/PatchedUpdateMemberBankDataRequestRequest.ts
+models/PatchedVarietyRequest.ts
 models/PatchedWaitingListEntryRequest.ts
 models/Payment.ts
 models/PaymentIntendedUsePreviewResponse.ts
@@ -229,6 +241,8 @@ models/PickupLocationDeliveryChargesResponse.ts
 models/PickupLocationDeliveryDay.ts
 models/PickupLocationOpeningTime.ts
 models/PickupLocationsByDeliveryDayResponse.ts
+models/PlantFamily.ts
+models/PlantFamilyRequest.ts
 models/PreferenceSatisfactionResponse.ts
 models/PreferredBread.ts
 models/PreferredBreadStatistic.ts
@@ -261,6 +275,8 @@ models/SegmentData.ts
 models/SegmentDataRequest.ts
 models/SendLinkSerializerRequest.ts
 models/SetAssociationMembershipEndDateRequestRequest.ts
+models/ShareContent.ts
+models/ShareContentRequest.ts
 models/SolidarityContribution.ts
 models/SolidarityContributionCancellationData.ts
 models/SolidarityStepPositionEnum.ts
@@ -292,6 +308,7 @@ models/SubscriptionTrialChangeRequestRequest.ts
 models/SubscriptionTrialFields.ts
 models/TapirmailApiSegmentCombineCreate200Response.ts
 models/TapirmailApiSegmentCombineCreate200ResponseRecipientsInner.ts
+models/TemplateImportResult.ts
 models/TemporaryUpload.ts
 models/TemporaryUploadRequest.ts
 models/ToggleBreadRequestRequest.ts
@@ -306,6 +323,8 @@ models/UpdateMemberSolidarityContributionResponse.ts
 models/UpdateSubscriptionsRequestRequest.ts
 models/UploadTypeEnum.ts
 models/UsedJokerInGrowingPeriod.ts
+models/Variety.ts
+models/VarietyRequest.ts
 models/WaitingListEntry.ts
 models/WaitingListEntryDetails.ts
 models/WaitingListEntryRequest.ts

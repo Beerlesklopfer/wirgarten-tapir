@@ -1,0 +1,5 @@
+{% extends "farming/base_farming.html" %}
+{% load django_vite %}
+{% block farming_entry %}
+    {% vite_asset 'farming/entries/master_data_entry.tsx' %}
+{% endblock farming_entry %}

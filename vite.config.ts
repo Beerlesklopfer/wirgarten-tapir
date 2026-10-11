@@ -102,6 +102,11 @@ export default defineConfig(() => {
             INPUT_DIR,
             "/farming/entries/cockpit_entry.tsx",
           ),
+          farming_master_data: join(
+            INPUT_DIR,
+            "/farming/entries/master_data_entry.tsx",
+          ),
+          farming_demand: join(INPUT_DIR, "/farming/entries/demand_entry.tsx"),
         },
       },
     },

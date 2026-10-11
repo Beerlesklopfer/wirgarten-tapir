@@ -3588,6 +3588,786 @@ paths:
       responses:
         '204':
           description: No response body
+  /farming/api/crops/:
+    get:
+      operationId: farming_api_crops_list
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Crop'
+          description: ''
+    post:
+      operationId: farming_api_crops_create
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+  /farming/api/crops/{id}/:
+    get:
+      operationId: farming_api_crops_retrieve
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der crop identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+    put:
+      operationId: farming_api_crops_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der crop identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CropRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+    patch:
+      operationId: farming_api_crops_partial_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der crop identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCropRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCropRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCropRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Crop'
+          description: ''
+    delete:
+      operationId: farming_api_crops_destroy
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der crop identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /farming/api/demand/:
+    get:
+      operationId: farming_api_demand_list
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: pickup_location_id
+        schema:
+          type: string
+      - in: query
+        name: planning_basis
+        schema:
+          type: string
+          enum:
+          - capacity
+          - subscriptions
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DemandEntry'
+          description: ''
+  /farming/api/demand/csv/:
+    get:
+      operationId: farming_api_demand_csv_retrieve
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: pickup_location_id
+        schema:
+          type: string
+      - in: query
+        name: planning_basis
+        schema:
+          type: string
+          enum:
+          - capacity
+          - subscriptions
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ''
+  /farming/api/import-templates/:
+    post:
+      operationId: farming_api_import_templates_create
+      parameters:
+      - in: query
+        name: update
+        schema:
+          type: boolean
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemplateImportResult'
+          description: ''
+  /farming/api/pickup-locations/:
+    get:
+      operationId: farming_api_pickup_locations_list
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FarmingPickupLocation'
+          description: ''
+  /farming/api/plant-families/:
+    get:
+      operationId: farming_api_plant_families_list
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlantFamily'
+          description: ''
+    post:
+      operationId: farming_api_plant_families_create
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlantFamily'
+          description: ''
+  /farming/api/plant-families/{id}/:
+    get:
+      operationId: farming_api_plant_families_retrieve
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der plant family identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlantFamily'
+          description: ''
+    put:
+      operationId: farming_api_plant_families_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der plant family identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PlantFamilyRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlantFamily'
+          description: ''
+    patch:
+      operationId: farming_api_plant_families_partial_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der plant family identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPlantFamilyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPlantFamilyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPlantFamilyRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlantFamily'
+          description: ''
+    delete:
+      operationId: farming_api_plant_families_destroy
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der plant family identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /farming/api/products/:
+    get:
+      operationId: farming_api_products_list
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FarmingProduct'
+          description: ''
+  /farming/api/share-contents/:
+    get:
+      operationId: farming_api_share_contents_list
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShareContent'
+          description: ''
+    post:
+      operationId: farming_api_share_contents_create
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareContent'
+          description: ''
+  /farming/api/share-contents/{id}/:
+    get:
+      operationId: farming_api_share_contents_retrieve
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der share content identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareContent'
+          description: ''
+    put:
+      operationId: farming_api_share_contents_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der share content identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShareContentRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareContent'
+          description: ''
+    patch:
+      operationId: farming_api_share_contents_partial_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der share content identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedShareContentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedShareContentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedShareContentRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareContent'
+          description: ''
+    delete:
+      operationId: farming_api_share_contents_destroy
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der share content identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '204':
+          description: No response body
+  /farming/api/varieties/:
+    get:
+      operationId: farming_api_varieties_list
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: query
+        name: crop
+        schema:
+          type: string
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Variety'
+          description: ''
+    post:
+      operationId: farming_api_varieties_create
+      description: Read with farming.view, write with farming.manage.
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variety'
+          description: ''
+  /farming/api/varieties/{id}/:
+    get:
+      operationId: farming_api_varieties_retrieve
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der variety identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variety'
+          description: ''
+    put:
+      operationId: farming_api_varieties_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der variety identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VarietyRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variety'
+          description: ''
+    patch:
+      operationId: farming_api_varieties_partial_update
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der variety identifiziert.
+        required: true
+      tags:
+      - farming
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVarietyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVarietyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVarietyRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variety'
+          description: ''
+    delete:
+      operationId: farming_api_varieties_destroy
+      description: Read with farming.view, write with farming.manage.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: Ein eindeutiger Wert, der variety identifiziert.
+        required: true
+      tags:
+      - farming
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - DrfForwardAuthentication: []
+      responses:
+        '204':
+          description: No response body
   /generic_exports/build_csv_export:
     get:
       operationId: generic_exports_build_csv_export_retrieve
@@ -4937,7 +5717,6 @@ paths:
         name: id
         schema:
           type: string
-        description: Ein eindeutiger Wert, der pickup location identifiziert.
         required: true
       tags:
       - pickup_locations
@@ -10610,6 +11389,184 @@ components:
       required:
       - empty_mjml
       - trigger_key
+    Crop:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        name:
+          type: string
+          maxLength: 100
+        family:
+          type: string
+        family_name:
+          type: string
+          readOnly: true
+        color:
+          type: string
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
+        harvest_unit:
+          $ref: '#/components/schemas/HarvestUnitEnum'
+        default_method:
+          $ref: '#/components/schemas/DefaultMethodEnum'
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Anzuchtdauer bis zur Pflanzung (0 bei Direktsaat).
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Tage von Pflanzung bzw. Direktsaat bis Erntebeginn.
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Wie viele Wochen ein Satz beerntet werden kann.
+        row_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        plant_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Abstand in der Reihe.
+        rows_per_bed:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          description: Ertrag je Pflanze (bei Direktsaat je Saatstelle) in der Ernteeinheit.
+        loss_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+          description: Erwarteter Ausfall.
+        seeds_per_hole:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+          description: TKG in Gramm.
+        germination_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+        is_storable:
+          type: boolean
+          description: 'Lagerkultur: wird nach der Feldernte über weitere Wochen ausgeliefert.'
+        notes:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - days_to_harvest
+      - family
+      - family_name
+      - name
+      - plant_spacing_cm
+      - row_spacing_cm
+      - yield_per_plant
+    CropRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        family:
+          type: string
+          minLength: 1
+        color:
+          type: string
+          minLength: 1
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
+        harvest_unit:
+          $ref: '#/components/schemas/HarvestUnitEnum'
+        default_method:
+          $ref: '#/components/schemas/DefaultMethodEnum'
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Anzuchtdauer bis zur Pflanzung (0 bei Direktsaat).
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Tage von Pflanzung bzw. Direktsaat bis Erntebeginn.
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Wie viele Wochen ein Satz beerntet werden kann.
+        row_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        plant_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Abstand in der Reihe.
+        rows_per_bed:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          description: Ertrag je Pflanze (bei Direktsaat je Saatstelle) in der Ernteeinheit.
+        loss_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+          description: Erwarteter Ausfall.
+        seeds_per_hole:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+          description: TKG in Gramm.
+        germination_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+        is_storable:
+          type: boolean
+          description: 'Lagerkultur: wird nach der Feldernte über weitere Wochen ausgeliefert.'
+        notes:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - days_to_harvest
+      - family
+      - name
+      - plant_spacing_cm
+      - row_spacing_cm
+      - yield_per_plant
     CsvExportModel:
       type: object
       properties:
@@ -10756,6 +11713,14 @@ components:
         * `4` - Freitag
         * `5` - Samstag
         * `6` - Sonntag
+    DefaultMethodEnum:
+      enum:
+      - direct
+      - transplant
+      type: string
+      description: |-
+        * `direct` - Direktsaat
+        * `transplant` - Pflanzung (Jungpflanze)
     Delivery:
       type: object
       properties:
@@ -10879,6 +11844,31 @@ components:
       - cancellation_limit
       - delivery_date
       - donation
+    DemandEntry:
+      type: object
+      properties:
+        year:
+          type: integer
+        week:
+          type: integer
+        delivery_date:
+          type: string
+          format: date
+        pickup_location_id:
+          type: string
+        crop_id:
+          type: string
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+      required:
+      - crop_id
+      - delivery_date
+      - pickup_location_id
+      - quantity
+      - week
+      - year
     DispatchStatusEnum:
       enum:
       - error
@@ -11707,6 +12697,32 @@ components:
       - tax_rate_change_date
       - title_bestellwizard_intro
       - title_bestellwizard_product_choice
+    FarmingPickupLocation:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        name:
+          type: string
+          maxLength: 150
+      required:
+      - name
+    FarmingProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        name:
+          type: string
+          maxLength: 128
+        type_name:
+          type: string
+          readOnly: true
+      required:
+      - name
+      - type_name
     FuturePaymentsResponse:
       type: object
       properties:
@@ -11887,6 +12903,18 @@ components:
       - joker_restrictions
       - jokers_enabled
       - max_jokers_per_member
+    HarvestUnitEnum:
+      enum:
+      - g
+      - kg
+      - S
+      - B
+      type: string
+      description: |-
+        * `g` - Gramm
+        * `kg` - Kilogramm
+        * `S` - Stück
+        * `B` - Bund
     Ingredient:
       type: object
       properties:
@@ -13354,6 +14382,88 @@ components:
           nullable: true
         segment_data:
           $ref: '#/components/schemas/SegmentDataRequest'
+    PatchedCropRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        family:
+          type: string
+          minLength: 1
+        color:
+          type: string
+          minLength: 1
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
+        harvest_unit:
+          $ref: '#/components/schemas/HarvestUnitEnum'
+        default_method:
+          $ref: '#/components/schemas/DefaultMethodEnum'
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Anzuchtdauer bis zur Pflanzung (0 bei Direktsaat).
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Tage von Pflanzung bzw. Direktsaat bis Erntebeginn.
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Wie viele Wochen ein Satz beerntet werden kann.
+        row_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        plant_spacing_cm:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          description: Abstand in der Reihe.
+        rows_per_bed:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          description: Ertrag je Pflanze (bei Direktsaat je Saatstelle) in der Ernteeinheit.
+        loss_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+          description: Erwarteter Ausfall.
+        seeds_per_hole:
+          type: integer
+          maximum: 32767
+          minimum: 1
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+          description: TKG in Gramm.
+        germination_percent:
+          type: integer
+          maximum: 100
+          minimum: 0
+        is_storable:
+          type: boolean
+          description: 'Lagerkultur: wird nach der Feldernte über weitere Wochen ausgeliefert.'
+        notes:
+          type: string
+        is_active:
+          type: boolean
     PatchedCsvExportModelRequest:
       type: object
       properties:
@@ -13684,6 +14794,31 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PickupLocationCapacityByShareRequest'
+    PatchedPlantFamilyRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        botanical_name:
+          type: string
+          maxLength: 100
+        rotation_break_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: 'Anbaupause: so viele Jahre soll diese Familie nicht auf demselben
+            Beet stehen.'
+        color:
+          type: string
+          minLength: 1
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
     PatchedSaveExtendedProductTypeRequest:
       type: object
       properties:
@@ -13695,6 +14830,30 @@ components:
           minLength: 1
         extended_product_type:
           $ref: '#/components/schemas/ExtendedProductTypeRequest'
+    PatchedShareContentRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        product:
+          type: string
+          minLength: 1
+        crop:
+          type: string
+          minLength: 1
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        quantity_per_share:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          description: Menge je Anteil und Lieferung in der Ernteeinheit der Kultur.
     PatchedStaticSegmentRecipientRequest:
       type: object
       properties:
@@ -13793,6 +14952,55 @@ components:
           type: string
           minLength: 1
         sepa_consent:
+          type: boolean
+    PatchedVarietyRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        crop:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        supplier:
+          type: string
+          maxLength: 100
+        article_number:
+          type: string
+          maxLength: 50
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          nullable: true
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        notes:
+          type: string
+        is_active:
           type: boolean
     PatchedWaitingListEntryRequest:
       type: object
@@ -14551,6 +15759,57 @@ components:
             $ref: '#/components/schemas/PickupLocationDeliveryDay'
       required:
       - pickup_locations
+    PlantFamily:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        name:
+          type: string
+          maxLength: 100
+        botanical_name:
+          type: string
+          maxLength: 100
+        rotation_break_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: 'Anbaupause: so viele Jahre soll diese Familie nicht auf demselben
+            Beet stehen.'
+        color:
+          type: string
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
+      required:
+      - name
+    PlantFamilyRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        botanical_name:
+          type: string
+          maxLength: 100
+        rotation_break_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: 'Anbaupause: so viele Jahre soll diese Familie nicht auf demselben
+            Beet stehen.'
+        color:
+          type: string
+          minLength: 1
+          pattern: ^#[0-9a-fA-F]{6}$
+          maxLength: 7
+      required:
+      - name
     PreferenceSatisfactionResponse:
       type: object
       properties:
@@ -15338,6 +16597,63 @@ components:
       required:
       - end_date
       - membership_id
+    ShareContent:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        product:
+          type: string
+        crop:
+          type: string
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        quantity_per_share:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          description: Menge je Anteil und Lieferung in der Ernteeinheit der Kultur.
+      required:
+      - crop
+      - product
+      - quantity_per_share
+      - valid_from
+      - valid_to
+    ShareContentRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        product:
+          type: string
+          minLength: 1
+        crop:
+          type: string
+          minLength: 1
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        quantity_per_share:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          description: Menge je Anteil und Lieferung in der Ernteeinheit der Kultur.
+      required:
+      - crop
+      - product
+      - quantity_per_share
+      - valid_from
+      - valid_to
     SolidarityContribution:
       type: object
       properties:
@@ -16098,6 +17414,25 @@ components:
       - quantity
       - start_date
       - updated_at
+    TemplateImportResult:
+      type: object
+      properties:
+        families_created:
+          type: integer
+        families_updated:
+          type: integer
+        crops_created:
+          type: integer
+        crops_updated:
+          type: integer
+        crops_skipped:
+          type: integer
+      required:
+      - crops_created
+      - crops_skipped
+      - crops_updated
+      - families_created
+      - families_updated
     TemporaryUpload:
       type: object
       properties:
@@ -16369,6 +17704,107 @@ components:
       - joker_restrictions
       - max_jokers
       - number_of_used_jokers
+    Variety:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 10
+        crop:
+          type: string
+        name:
+          type: string
+          maxLength: 100
+        supplier:
+          type: string
+          maxLength: 100
+        article_number:
+          type: string
+          maxLength: 50
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          nullable: true
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        notes:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - crop
+      - name
+    VarietyRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 10
+        crop:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        supplier:
+          type: string
+          maxLength: 100
+        article_number:
+          type: string
+          maxLength: 50
+        days_in_nursery:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        days_to_harvest:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        harvest_weeks:
+          type: integer
+          maximum: 32767
+          minimum: 1
+          nullable: true
+        yield_per_plant:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        thousand_kernel_weight_g:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          nullable: true
+        notes:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - crop
+      - name
     WaitingListEntry:
       type: object
       properties:

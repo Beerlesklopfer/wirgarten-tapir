@@ -7,6 +7,7 @@ export * from "./ConfigApi";
 export * from "./CoopApi";
 export * from "./CoreApi";
 export * from "./DeliveriesApi";
+export * from "./FarmingApi";
 export * from "./GenericExportsApi";
 export * from "./PaymentsApi";
 export * from "./PickupLocationsApi";
