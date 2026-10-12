@@ -314,7 +314,9 @@ flowchart LR
     W --> R["Risiko Arbeitsspitze"]
     V --> HM["Auslastung<br>Helfer × Woche"]
     K -->|"erledigt, Zeit bestätigt"| WE["Arbeitsstunden-Konto<br>Ist"]
-    S["Soll aus Mitgliedsdaten<br>Verträge, Mitgliedschaft,<br>Befreiungen"] --> SA{"Saldo zum Stichtag"}
+    PT["Produkttyp<br>Pflichtstunden je Anteilsgröße"] --> S
+    V2["Verträge des Mitglieds<br>Produkt, Menge, Laufzeit"] --> S
+    S["Soll je Mitglied<br>minus Befreiungen"] --> SA{"Saldo zum Stichtag"}
     WE --> SA
     SA -->|"erfüllt"| OK["fertig, ggf. Übertrag"]
     SA -->|"fehlen Stunden"| BAR["Ausgleichszahlung<br>Stunden × Satz<br>über Lastschrift"]
@@ -327,12 +329,28 @@ flowchart LR
 | 4.2 | Seite „Aufgaben“ als **Kanban-Board** für Helfer: Offen → In Arbeit → Erledigt, Drag & Drop, Helfer übernehmen freigegebene Aufträge selbst; Kalenderansicht für die Planung |
 | 4.3 | Mobile Seite „Feld“: „Heute“ abhaken, Zeit erfassen, Beet antippen im Hearth-Ausschnitt |
 | 4.4 | **Aufgabenverteilung** auf Basis der erweiterten Mitglieder-Stammdaten „Mithelfen“: Das Mitglied pflegt selbst, wobei es helfen möchte, seine Stärken und Zeiten (Helfer ohne Mitgliedschaft möglich); `TaskDistributionService` schlägt die Zuordnung vor (OR-Tools CP-SAT), die Leitung bestätigt; Auslastungs-Heatmap Helfer × Woche, Warnung bei Überlast; Mail an Helfer bei Zuweisung |
-| 4.5 | **Arbeitsstunden-Konto**: Soll aus den Mitgliedsdaten (je Mitglied bzw. je Anteil, Befreiungen), Ist aus erledigten Aufgaben oder manuell; Saldo im Mitgliederbereich, Erinnerung; fehlende Stunden werden zum Stichtag **in bar abgegolten** (Ausgleichszahlung über die normale Lastschrift) |
+| 4.5 | **Arbeitsstunden-Konto**: Pflichtstunden hängen am **Produkttyp, je Anteilsgröße** (Regel `WorkHourRule` im Farming-Modul, kein Feld im Kern); Soll aus den Verträgen des Mitglieds, anteilig zur Laufzeit, abzüglich Befreiungen; Ist aus erledigten Aufgaben oder manuell; Saldo im Mitgliederbereich, Erinnerung; fehlende Stunden werden zum Stichtag **in bar abgegolten** (Ausgleichszahlung über die normale Lastschrift) |
+
+**Pflichtstunden je Anteilsgröße** (Entscheidung 2026-10-12): Die Pflichtstunden legt das
+Team am Produkttyp fest, getrennt nach Anteilsgröße. Standard ist ein Wert je M-Anteil, der mit
+der Größe des Produkts skaliert; je Produkt (S, M, L) lässt er sich überschreiben. Ein
+Stundensatz am Produkttyp ist optional, sonst gilt der Standard aus der Konfiguration.
+
+```text
+Soll(Mitglied, Periode) = Σ Verträge  Menge × Stunden(Produkt) × Laufzeitanteil
+Stunden(Produkt)        = Override am Produkt  oder  Stunden je M-Anteil × Größe
+```
+
+Beispiel Ernteanteile mit 8 h je M-Anteil: S (0,5) = 4 h, M (1,0) = 8 h, L (1,5) = 12 h.
+Ein Mitglied mit einem L-Anteil, das ab Saisonmitte einsteigt, schuldet 6 h. Produkttypen ohne
+Regel (z. B. Brot) erzeugen kein Soll.
 
 **Abnahme:**
 - Auf dem Handy wird eine Aufgabe am Beet erledigt; sie ist danach im Plan und im Cockpit sichtbar.
 - Für eine Woche mit 20 Aufgaben und 4 Helfern entsteht ein Verteilungsvorschlag, der die
   Interessen, Stärken und Verfügbarkeiten einhält und niemanden überlastet.
+- Ein L-Ernteanteil (Größe 1,5) bei 8 h je M-Anteil ergibt ein Soll von 12 h; ein Override
+  am Produkt L hat Vorrang.
 - Ein Mitglied mit 6 von 10 Pflichtstunden erhält zum Stichtag eine Ausgleichszahlung über
   4 × Stundensatz, die in der nächsten Lastschrift erscheint.
 

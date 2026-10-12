@@ -111,7 +111,9 @@ Wenn deine Solawi die Anbau-App nutzt, bekommt der Mitgliederbereich eine Karte 
 - Passende Aufgaben werden dir vorgeschlagen oder zugewiesen; du kannst freigegebene Aufgaben
   auch selbst übernehmen.
 - Gibt es bei deiner Solawi Pflichtstunden, siehst du dein **Arbeitsstunden-Konto**: Soll,
-  geleistete Stunden und Rest. Fehlende Stunden werden zum Stichtag **in bar abgegolten**; der
+  geleistete Stunden und Rest. Wie viele Stunden du leistest, hängt von deinen Anteilen ab:
+  ein großer Anteil bringt mehr Pflichtstunden als ein kleiner. Steigst du während der Saison
+  ein, zählt nur deine Laufzeit. Fehlende Stunden werden zum Stichtag **in bar abgegolten**; der
   Betrag erscheint dann in deinen Zahlungen.
 
 ```mermaid

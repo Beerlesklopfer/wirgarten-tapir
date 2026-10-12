@@ -39,6 +39,12 @@ Name, Kapazität, „Nimmt am Joker- und Spende-Verfahren teil“, Liefer-/Abhol
 eigene Kündigungsfrist, Mehrwertsteuersatz mit Gültigkeitsdatum, „Nur Einzelabonnement
 möglich“, „Ist Pflicht“, „Warteliste-Modus“, Texte und Bild für den Bestell-Wizard.
 
+**Pflichtstunden (geplant, mit der Anbau-App):** Am Produkttyp legen Sie fest, wie viele
+Arbeitsstunden ein Anteil je Saison mit sich bringt – als Stunden je M-Anteil, die mit der
+Größe skalieren (z. B. 8 h je M: S = 4 h, M = 8 h, L = 12 h), auf Wunsch je Produkt
+überschrieben, dazu optional ein eigener Stundensatz für nicht geleistete Stunden. Ohne Angabe
+entsteht kein Soll.
+
 ## Produkte
 
 Name, Preis (monatlich oder pro Lieferung), Pflicht-Genossenschaftsanteile, Beschreibung und
