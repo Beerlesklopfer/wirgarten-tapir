@@ -6,7 +6,9 @@ from django.urls import reverse_lazy, reverse
 from django.utils.module_loading import import_string
 from django.views.decorators.http import require_http_methods
 
+from tapir.core.app_switcher import get_available_apps
 from tapir.wirgarten.constants import Permission
+from tapir.wirgarten.models import Member
 
 
 class RequestUserType:
@@ -41,6 +43,11 @@ def wirgarten_redirect_view(request):
 
     # User is Member --> redirect to member detail view
     if user_type == RequestUserType.MEMBER:
+        # Accounts without membership (e.g. farm staff) start in the first app they may use.
+        if not Member.objects.filter(id=request.user.id).exists():
+            available_apps = get_available_apps(request, cache={})
+            if available_apps:
+                return HttpResponseRedirect(available_apps[0].url)
         return HttpResponseRedirect(
             reverse_lazy("wirgarten:member_detail", kwargs={"pk": request.user.id})
             + "?"

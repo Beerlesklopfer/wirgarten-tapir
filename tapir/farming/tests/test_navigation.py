@@ -111,3 +111,42 @@ class TestFarmingNavigation(TapirIntegrationTest):
 
         self.assertStatusCode(response, 200)
         self.assertNotIn("app-switcher", response.content.decode())
+
+    def test_index_userWithoutMembershipOnlyFarmingView_redirectsToFarming(self):
+        enable_farming()
+        user = TapirUser.objects.create(
+            username="gaertner@example.org", email="gaertner@example.org"
+        )
+        self.client.force_login(user)
+
+        with grant_only(Permission.Farming.VIEW):
+            response = self.client.get(reverse("index"))
+
+        self.assertRedirects(response, self.cockpit_url, fetch_redirect_response=False)
+
+    def test_index_memberOnlyFarmingView_redirectsToMemberPage(self):
+        enable_farming()
+        member = MemberFactory.create(is_superuser=False)
+        self.client.force_login(member)
+
+        with grant_only(Permission.Farming.VIEW):
+            response = self.client.get(reverse("index"))
+
+        self.assertStatusCode(response, 302)
+        self.assertIn(
+            reverse("wirgarten:member_detail", kwargs={"pk": member.id}),
+            response.url,
+        )
+
+    def test_cockpit_userWithoutMembershipOnlyFarmingView_rendersPage(self):
+        enable_farming()
+        user = TapirUser.objects.create(
+            username="gaertner@example.org", email="gaertner@example.org"
+        )
+        self.client.force_login(user)
+
+        with grant_only(Permission.Farming.VIEW):
+            response = self.client.get(self.cockpit_url)
+
+        self.assertStatusCode(response, 200)
+        self.assertNotIn("app-switcher", response.content.decode())
