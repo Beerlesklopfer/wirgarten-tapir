@@ -1,99 +1,113 @@
 # Paketierung und Betrieb
 
-> **Abstract:** Neben dem Docker-Image gibt es ein selbstständiges Debian-Paket (trixie, amd64):
-> Es bringt unter `/opt/tapir` ein eigenes Python 3.14, ein venv mit gehashten Abhängigkeiten,
-> den App-Code, das gebaute Frontend und mjml mit. `apt install` fragt per debconf nach URL,
-> Datenbank, Redis und Keycloak, legt `/etc/tapir/tapir.env` an, migriert und startet drei
-> systemd-Dienste. Ein GitHub-Workflow baut das Paket bei Tags und veröffentlicht ein signiertes
-> APT-Repository auf GitHub Pages.
+> **Abstract:** Im Betrieb läuft jede Tapir-Instanz (eine pro Solawi) als podman-Container unter
+> systemd: Web (gunicorn), Celery-Worker, Celery-Beat und Redis aus dem Produktions-Image
+> `ghcr.io/beerlesklopfer/wirgarten-tapir`. Ein gemeinsamer Keycloak-Container bedient alle
+> Instanzen mit je einem eigenen Realm; PostgreSQL und nginx laufen auf dem Host. Das Debian-Paket
+> `tapir` (`Architecture: all`, rund 400 KB) bringt nur die Werkzeuge `tapir-instance`,
+> `tapir-kcadm` und `tapir-manage` sowie Vorlagen mit. Ein GitHub-Workflow baut bei Tags Image und
+> Paket und veröffentlicht ein signiertes APT-Repository auf GitHub Pages.
+
+## Aufbau auf dem Server
+
+```mermaid
+flowchart LR
+    B["Browser"] --> N["nginx (Host)<br>sites-available/tapir-NAME"]
+    N -->|"/"| W["tapir-NAME-web<br>gunicorn 127.0.0.1:PORT"]
+    N -->|"/realms/ und /resources/"| K["tapir-keycloak<br>127.0.0.1:8800<br>ein Realm je Instanz"]
+    W --- WB["tapir-NAME-worker<br>tapir-NAME-beat"]
+    WB --- R["tapir-NAME-redis<br>PORT + 10000"]
+    W --> P[("PostgreSQL (Host)<br>tapir_NAME, keycloak")]
+    K --> P
+    W -->|"Admin-API, Service-Account"| K
+```
+
+- Alle Container nutzen das Host-Netz und lauschen nur auf `127.0.0.1`.
+- **Ein Keycloak für alle Domains:** Keycloak hat keinen globalen Hostnamen
+  (`KC_HOSTNAME_STRICT=false`); jeder Realm setzt seine Domain über `frontendUrl`. Damit lautet der
+  Aussteller (issuer) je Instanz `https://<domain>/realms/<realm>`.
+- Schreibbare Daten liegen in `/var/lib/tapir/<name>` und sind im Container unter `/data`
+  eingebunden: Medien, Uploads, Mail-Ablage, Fehlerprotokolle, Beat-Zeitplan. Die Container laufen
+  als UID 10100.
+
+## Produktions-Image
+
+`docker/production/Containerfile` baut in drei Stufen:
+
+1. **frontend:** `node:24-slim`, `pnpm run build` → `dist/`
+2. **build:** `python:3.14-slim-trixie`, Abhängigkeiten aus `poetry.lock` mit uv (gehasht),
+   `compilemessages`, `collectstatic`
+3. **Laufzeit:** schlankes Python mit mjml und den Bibliotheken für weasyprint
+
+Der Einstiegspunkt kennt die Rollen `web`, `worker`, `beat`, `migrate`, `manage <args>`. Die
+Konfiguration kommt ausschließlich aus Umgebungsvariablen, also aus der env-Datei der Instanz.
+
+## Lebenszyklus einer Instanz
+
+```mermaid
+flowchart TD
+    C["tapir-instance create NAME --domain HOST --port PORT"] --> DB["PostgreSQL-Rolle und -Datenbank tapir_NAME"]
+    DB --> KC["Keycloak-Container sicherstellen<br>Realm NAME mit Client-Secret, frontendUrl, Mailserver"]
+    KC --> M["Image ziehen, migrate und parameter_definitions"]
+    M --> U["Quadlet-Units schreiben, tapir-NAME.target starten"]
+    U --> A["erster Admin (Tapir-Benutzer und Keycloak-Login)"]
+    A --> NG["nginx-Site nach sites-available<br>aktive Site der Domain ergänzen"]
+    NG --> CH["Prüfungen: Units, Tapir, Aussteller, Admin-API, nginx"]
+    CH --> UP["tapir-instance upgrade NAME oder --all"]
+    UP --> M
+```
+
+| Befehl | Zweck |
+|---|---|
+| `tapir-instance create` | neue Instanz, wiederholbar ohne doppelte Anlagen |
+| `tapir-instance adopt <name>` | Installation des früheren nativen Pakets übernehmen (Datenbank, Dateien, Port bleiben) |
+| `tapir-instance list`, `status` | Übersicht, Prüfungen |
+| `tapir-instance upgrade <name>\|--all [--image]` | Image ziehen, migrieren, neu starten, prüfen |
+| `tapir-instance user-add <name> <mail> [--admin]` | Tapir-Benutzer mit Keycloak-Login |
+| `tapir-instance nginx <name>` | Site neu schreiben, z. B. HTTPS nach dem Zertifikat |
+| `tapir-instance remove <name> [--purge]` | entfernen, mit `--purge` auch Datenbank, Realm und Daten |
+| `tapir-manage <name> <args>` | `manage.py` im laufenden Web-Container |
+| `tapir-kcadm --realm <realm> …` | Keycloak auf der Kommandozeile, Realm immer ausdrücklich; nur root (`rwxrwx---`) |
+
+## Debian-Paket und Installation
+
+```mermaid
+sequenceDiagram
+    actor A as Admin
+    participant APT as apt
+    participant D as debconf
+    participant T as tapir-instance
+    A->>APT: apt install tapir postgresql nginx
+    APT->>D: Name, Domain, Port, erster Admin, Image
+    alt frühere native Installation vorhanden
+        D->>T: adopt NAME --domain HOST
+    else Neuinstallation
+        D->>T: create NAME --domain HOST --port PORT
+    end
+    T-->>A: Prüfungen ok, Site in sites-available
+    A->>A: Site aktivieren, certbot, tapir-instance nginx NAME
+```
+
+- `apt upgrade` aktualisiert nur die Werkzeuge. Instanzen werden ausdrücklich mit
+  `tapir-instance upgrade` aktualisiert.
+- Die nginx-Site wird nie automatisch aktiviert. Eine schon aktive Site der Domain bekommt die
+  Keycloak-Pfade per `include` (mit Sicherung, `nginx -t` und Rücksicherung bei Fehler).
+- **Testbarkeit:** Alle Pfade und Systembefehle in `tapir-instance` lassen sich per Umgebungsvariable
+  umbiegen (`TAPIR_ETC`, `TAPIR_LIB`, `QUADLET_DIR`, `SYSTEMCTL`, `PSQL_ADMIN`, …). So läuft der
+  komplette Ablauf auch rootless mit systemd-Benutzerdiensten. Container mit systemd und podman
+  darin bitte nicht verschachteln: Das hat einen Entwicklungsrechner zum Stehen gebracht.
 
 ## Bau und Veröffentlichung
 
 ```mermaid
 flowchart LR
-    Tag[Tag v* oder manuell] --> B1[pnpm build → dist/]
-    B1 --> B2[packaging/build-deb.sh<br>Container debian:trixie]
-    B2 --> B3[dpkg-buildpackage<br>debian/rules → build-venv.sh]
-    B3 --> DEB[tapir_*.deb]
-    DEB --> REL[GitHub Release deb-&lt;version&gt;]
-    REL --> REPO[build-apt-repo.sh<br>letzte 3 Versionen,<br>apt-ftparchive, GPG-Signatur]
-    REPO --> GP[GitHub Pages<br>trixie main]
+    Tag["Tag v* oder manuell"] --> I["Image bauen<br>docker/production/Containerfile"]
+    I --> G[("ghcr.io<br>Version, latest, edge, sha")]
+    I --> D["packaging/build-deb.sh<br>tapir_VERSION_all.deb"]
+    D --> R["GitHub-Release deb-VERSION"]
+    R --> S["build-apt-repo.sh<br>signiert mit APT_GPG_PRIVATE_KEY"]
+    S --> P[("GitHub Pages<br>APT-Repository")]
 ```
 
-Lokal: `pnpm install && pnpm run build`, dann `packaging/build-deb.sh [version]`; das Paket
-liegt in `build-deb/`.
-
-## Inhalt des Pakets
-
-```mermaid
-flowchart TB
-    subgraph opt["/opt/tapir"]
-        py["python/ – CPython 3.14 via uv"]
-        venv["venv/ – poetry export --extras bakery, --require-hashes"]
-        app["app/ – manage.py, tapir/, dist/, collectstatic, compilemessages"]
-        mjml["mjml/"]
-        ver["version.env – TAPIR_VERSION"]
-    end
-    app -->|Symlinks| var["/var/lib/tapir<br>media, filepond_*, emails_from_celery"]
-    app -->|".env.local →"| etc["/etc/tapir/tapir.env"]
-    bin["/usr/bin/tapir-manage"] --> app
-```
-
-## Installation (postinst)
-
-```mermaid
-sequenceDiagram
-    participant A as apt
-    participant DC as debconf
-    participant P as postinst
-    participant PG as PostgreSQL
-    participant SD as systemd
-    A->>DC: site_url, database_auto, database_url, redis_url,<br>keycloak_*, gunicorn_bind
-    A->>P: configure
-    P->>P: Systembenutzer tapir, /var/lib/tapir, /var/log/tapir
-    P->>P: Erstinstallation: tapir.env mit zufälligem SECRET_KEY
-    P->>P: debconf-Antworten in tapir.env, Keycloak-Secret aus debconf löschen
-    opt database_auto
-        P->>PG: Rolle + DB tapir mit Zufallspasswort (nur wenn nicht vorhanden)
-    end
-    P->>P: tapir-manage migrate + parameter_definitions<br>(Upgrade nur mit TAPIR_MIGRATE_ON_UPGRADE=true)
-    P->>SD: Upgrade: try-restart tapir.target
-```
-
-## Dienste
-
-| Unit | Startet |
-|---|---|
-| `tapir.target` | Fasst die drei Dienste zusammen |
-| `tapir-web` | `gunicorn tapir.wsgi:application --bind ${GUNICORN_BIND} --workers ${GUNICORN_WORKERS}` |
-| `tapir-celery` | `celery -A tapir worker` |
-| `tapir-celery-beat` | `celery -A tapir beat`, Zeitplan in `/var/lib/tapir/celerybeat-schedule` |
-
-Alle laufen als Benutzer `tapir`, lesen `/opt/tapir/version.env` und `/etc/tapir/tapir.env`
-und sind gehärtet (`ProtectSystem=strict`, schreibbar nur `/var/lib/tapir`, `/var/log/tapir`).
-Davor gehört ein Reverse-Proxy (nginx oder caddy).
-
-`tapir-manage <befehl>` ruft `manage.py` mit der Paketumgebung auf und wechselt als root
-automatisch zum Benutzer `tapir`.
-
-## APT-Repository einbinden
-
-```sh
-curl -fsSL https://<owner>.github.io/<repo>/tapir-archive-keyring.gpg \
-  | sudo tee /usr/share/keyrings/tapir-archive-keyring.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tapir-archive-keyring.gpg] https://<owner>.github.io/<repo> trixie main" \
-  | sudo tee /etc/apt/sources.list.d/tapir.list
-sudo apt update && sudo apt install tapir
-```
-
-Der Signierschlüssel liegt nur als Secret `APT_GPG_PRIVATE_KEY` im Repository.
-
-## Deinstallation
-
-`apt purge tapir` entfernt `/etc/tapir` und `/var/log/tapir`, behält aber `/var/lib/tapir`
-und die Datenbank.
-
-## Docker-Image
-
-`docker-build.yml` (manuell) baut das Frontend und schiebt ein Image nach
-`ghcr.io/<repo>`.
+Einmalige Einrichtung (Pages-Quelle, Signaturschlüssel als Secret) und lokale Builds:
+[packaging/README.md](https://github.com/Beerlesklopfer/wirgarten-tapir/blob/master/packaging/README.md).

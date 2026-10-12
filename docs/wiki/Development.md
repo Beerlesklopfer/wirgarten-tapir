@@ -3,7 +3,7 @@
 > **Abstract:** Tapir ist eine Django-Anwendung (Python 3.14, PostgreSQL, Redis, Celery) mit
 > React/TypeScript-Oberflächen, die Verträge, Mitglieder, Lieferungen und Zahlungen einer
 > Solawi verwaltet. Die Anmeldung läuft über Keycloak. Ausgeliefert wird Tapir als
-> Docker-Image oder als Debian-Paket. Dieser Abschnitt ist der Fundort für Entwicklerinnen und
+> Container (eine Instanz je Solawi), eingerichtet über das Debian-Paket. Dieser Abschnitt ist der Fundort für Entwicklerinnen und
 > Entwickler: Jede Seite beginnt mit einer Kurzfassung für erfahrene Leser; Diagramme zeigen
 > die Zusammenhänge, die Details folgen darunter.
 
@@ -22,7 +22,7 @@
 | [E-Mails](Development-E-Mails) | tapir_mail, Trigger, Versand |
 | [Themes und Farbschemata](Development-Themes) | Paletten, Theme-Vorlage, App-Akzente |
 | [Tests und Qualität](Development-Tests-und-Qualitaet) | pytest, Integrationstests, Formatierung, CI |
-| [Paketierung und Betrieb](Development-Paketierung) | Debian-Paket, systemd, APT-Repository |
+| [Paketierung und Betrieb](Development-Paketierung) | Container je Solawi, gemeinsamer Keycloak, tapir-instance, Debian-Paket, APT-Repository |
 | [Konventionen](Development-Konventionen) | Services, Cache, Zeit, Commits, Legacy, Stubs |
 | [Anbau-App](Development-Anbau-App) | Architektur und Stand der App `farming` |
 | [Roadmap Anbau-App](Development-Anbau-Roadmap) | Meilensteine, Arbeitspakete, Abnahmekriterien |
