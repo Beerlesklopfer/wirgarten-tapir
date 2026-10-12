@@ -1,9 +1,10 @@
 # Paketierung und Betrieb
 
 > **Abstract:** Im Betrieb läuft jede Tapir-Instanz (eine pro Solawi) als podman-Container unter
-> systemd: Web (gunicorn), Celery-Worker, Celery-Beat und Redis aus dem Produktions-Image
+> systemd: Web (gunicorn), Celery-Worker und Celery-Beat aus dem Produktions-Image
 > `ghcr.io/beerlesklopfer/wirgarten-tapir`. Ein gemeinsamer Keycloak-Container bedient alle
-> Instanzen mit je einem eigenen Realm; PostgreSQL und nginx laufen auf dem Host. Das Debian-Paket
+> Instanzen mit je einem eigenen Realm, ein gemeinsamer Redis-Container hält Warteschlangen und
+> Caches aller Instanzen, jede in einer eigenen Datenbanknummer; PostgreSQL und nginx laufen auf dem Host. Das Debian-Paket
 > `tapir` (`Architecture: all`, rund 400 KB) bringt nur die Werkzeuge `tapir-instance`,
 > `tapir-kcadm` und `tapir-manage` sowie Vorlagen mit. Ein GitHub-Workflow baut bei Tags Image und
 > Paket und veröffentlicht ein signiertes APT-Repository auf GitHub Pages.
@@ -16,7 +17,7 @@ flowchart LR
     N -->|"/"| W["tapir-NAME-web<br>gunicorn 127.0.0.1:PORT"]
     N -->|"/realms/ und /resources/"| K["tapir-keycloak<br>127.0.0.1:8800<br>ein Realm je Instanz"]
     W --- WB["tapir-NAME-worker<br>tapir-NAME-beat"]
-    WB --- R["tapir-NAME-redis<br>PORT + 10000"]
+    WB --- R["tapir-redis<br>127.0.0.1:6380<br>Datenbank je Instanz"]
     W --> P[("PostgreSQL (Host)<br>tapir_NAME, keycloak")]
     K --> P
     W -->|"Admin-API, Service-Account"| K
