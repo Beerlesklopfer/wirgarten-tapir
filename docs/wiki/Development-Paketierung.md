@@ -58,6 +58,8 @@ flowchart TD
     UP --> M
 ```
 
+Vollständige Befehlsreferenz für den Betrieb: [tapir-instance](Betrieb-tapir-instance).
+
 | Befehl | Zweck |
 |---|---|
 | `tapir-instance create` | neue Instanz, wiederholbar ohne doppelte Anlagen |
@@ -66,6 +68,9 @@ flowchart TD
 | `tapir-instance upgrade <name>\|--all [--image]` | Image ziehen, migrieren, neu starten, prüfen |
 | `tapir-instance user-add <name> <mail> [--admin]` | Tapir-Benutzer mit Keycloak-Login |
 | `tapir-instance nginx <name>` | Site neu schreiben, z. B. HTTPS nach dem Zertifikat |
+| `tapir-instance keycloak <name>` | Realm, Mailserver, Themes, Units und nginx auffrischen |
+| `tapir-instance theme <name> <theme>` | Theme von Tapir und Keycloak |
+| `tapir-instance param <name> [<key> [<value>]]` | in der Oberfläche gesperrte Parameter setzen |
 | `tapir-instance remove <name> [--purge]` | entfernen, mit `--purge` auch Datenbank, Realm und Daten |
 | `tapir-manage <name> <args>` | `manage.py` im laufenden Web-Container |
 | `tapir-kcadm --realm <realm> …` | Keycloak auf der Kommandozeile, Realm immer ausdrücklich; nur root (`rwxrwx---`) |

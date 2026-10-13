@@ -23,6 +23,7 @@
 | [Themes und Farbschemata](Development-Themes) | Paletten, Theme-Vorlage, App-Akzente |
 | [Tests und Qualität](Development-Tests-und-Qualitaet) | pytest, Integrationstests, Formatierung, CI |
 | [Paketierung und Betrieb](Development-Paketierung) | Container je Solawi, gemeinsamer Keycloak, tapir-instance, Debian-Paket, APT-Repository |
+| [Betrieb](Betrieb) | Server einrichten und betreiben: Befehlsreferenz `tapir-instance`, Konfiguration, Keycloak, Fehlersuche |
 | [Konventionen](Development-Konventionen) | Services, Cache, Zeit, Commits, Legacy, Stubs |
 | [Anbau-App](Development-Anbau-App) | Architektur und Stand der App `farming` |
 | [Roadmap Anbau-App](Development-Anbau-Roadmap) | Meilensteine, Arbeitspakete, Abnahmekriterien |
