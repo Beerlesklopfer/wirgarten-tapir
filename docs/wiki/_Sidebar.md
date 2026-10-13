@@ -26,6 +26,7 @@
 - [tapir-instance](Betrieb-tapir-instance)
 - [Konfiguration](Betrieb-Konfiguration)
 - [Keycloak und Benutzer](Betrieb-Keycloak)
+- [Datensicherung (Bareos)](Betrieb-Datensicherung)
 - [Fehlersuche](Betrieb-Fehlersuche)
 
 **Development**

@@ -180,14 +180,25 @@ Units neu, startet neu und prüft.
 | `/var/lib/tapir/redis/` | Append-only-Datei des Redis | UID 999 |
 | `/var/lib/tapir/theme-fonts/<theme>/` | lizenzierte Schriften, die nicht veröffentlicht werden dürfen | |
 | `/var/lib/tapir/backup/` | Sicherungen von nginx-Sites vor Änderungen | `0700` |
+| `/var/backups/tapir/<name>/` | letzte Sicherung der Instanz: `tapir.dump`, `realm.json`, `backup.info` | `0700` / `0600` |
+| `/var/backups/tapir/_shared/` | `keycloak.dump` | `0700` / `0600` |
+| `/etc/tapir/bareos.env` | Einstellungen der Bareos-Jobs | |
+| `/usr/share/tapir/bareos.env.example` | Vorlage dazu | |
 
 ## Datensicherung
 
-Zu sichern sind die PostgreSQL-Datenbanken `tapir_<name>` und `keycloak`, dazu `/etc/tapir/` und
-`/var/lib/tapir/`. Der Redis-Inhalt (Warteschlange, Cache) ist entbehrlich.
+Jede Instanz hat ihre eigene Bareos-Sicherung (Job `tapir-<name>`): Datenbank-Dump, Export des
+Keycloak-Realms mit allen Logins, env-Datei, Dateien und nginx-Site. Der Job `tapir-shared`
+sichert einmal je Server die Keycloak-Datenbank, `/etc/tapir` und die lizenzierten Schriften.
+Der Redis-Inhalt (Warteschlange, Cache) ist entbehrlich.
 
 ```sh
-sudo -u postgres pg_dump -Fc tapir_ackervielfalt > tapir_ackervielfalt.dump
-sudo -u postgres pg_dump -Fc keycloak > keycloak.dump
-sudo tar czf tapir-files.tgz /etc/tapir /var/lib/tapir --exclude=/var/lib/tapir/redis
+sudo cp /usr/share/tapir/bareos.env.example /etc/tapir/bareos.env    # Client-Name, JobDefs
+sudo tapir-instance bareos --all                                    # Konfiguration für den Director
+sudo tapir-instance backup ackervielfalt                            # Dumps nach /var/backups/tapir/ackervielfalt
+sudo tapir-instance restore ackervielfalt                           # nach dem Restore der Dateien
 ```
+
+Einrichtung, erzeugte Konfiguration und Wiederherstellung: [Datensicherung mit Bareos](Betrieb-Datensicherung).
+Ohne Bareos genügt dasselbe von Hand: `tapir-instance backup <name>` und `backup --shared`, dann
+`/var/backups/tapir/`, `/etc/tapir/` und `/var/lib/tapir/` (ohne `redis/`) wegsichern.

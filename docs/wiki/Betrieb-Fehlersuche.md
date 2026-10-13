@@ -137,6 +137,20 @@ Adresse nicht und legt Benutzer bei der Anmeldung nie selbst an. Mit `tapir-inst
 Site. Ein toter Link in `sites-enabled` (z. B. nach dem Löschen einer Site) ist eine häufige
 Ursache: `find /etc/nginx/sites-enabled -xtype l`.
 
+### Sicherung schlägt fehl
+
+Bareos zeigt in `messages` die Meldung von `tapir-instance backup`. Von Hand nachvollziehen:
+`sudo tapir-instance backup <name>`.
+
+| Meldung | Ursache und Abhilfe |
+|---|---|
+| `dump of the database of <name> failed` | Datenbank läuft nicht oder das Passwort in `DATABASE_CONNECTION` stimmt nicht: `systemctl status postgresql` |
+| `pg_dump: … server version mismatch` | `pg_dump` des Hosts ist älter als der Server (entfernte Datenbank): passendes `postgresql-client-<version>` installieren |
+| `export of the Keycloak realm … failed` | `tapir-keycloak` läuft nicht; Details in `/var/backups/tapir/<name>/realm-export.log` |
+| `… does not use the shared Keycloak` (Warnung) | Instanz hängt an einem externen Keycloak; dessen Realm dort sichern oder `tapir-instance keycloak <name>` |
+| Job endet „OK -- with warnings“, `Could not stat` | Datei fehlt, z. B. die nginx-Site bei `--no-nginx`; harmlos, oder FileSet anpassen |
+| Bareos: `Command not found` / `permission denied` | `bareos-fd` läuft nicht als root, oder `Allowed Script Dirs` im Client verbietet `/usr/sbin` |
+
 ## Nützliche Befehle
 
 ```sh

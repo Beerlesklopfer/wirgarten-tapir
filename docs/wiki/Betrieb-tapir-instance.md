@@ -28,6 +28,9 @@ Keycloak: [Betrieb-Keycloak](Betrieb-Keycloak) · Fehler: [Betrieb-Fehlersuche](
 | [`theme <name> <theme>`](#theme) | Theme von Tapir, Keycloak-Anmeldeseiten und Mails |
 | [`param <name> [--all \| <key> [<value>]]`](#param) | Parameter anzeigen und setzen, auch die in der Oberfläche gesperrten |
 | [`remove <name> [--purge]`](#remove) | Instanz entfernen, mit `--purge` samt Daten |
+| [`backup <name>\|--shared`](#backup) | Datenbank und Realm nach `/var/backups/tapir/<name>` (Bareos ruft das vor jedem Job) |
+| [`restore <name> [--from <dir>] [--no-realm] [--yes]`](#restore) | Sicherung zurückspielen |
+| [`bareos <name>\|--shared\|--all [--write <dir>]`](#bareos) | Bareos-FileSet und -Job, einer je Instanz |
 | `--help` | Kurzhilfe |
 
 **Namen** von Instanzen und Realms: 2 bis 31 Zeichen, Kleinbuchstaben, Ziffern und `-`, beginnend
@@ -417,9 +420,12 @@ tapir-instance remove <name> --purge      # zusätzlich Realm, Datenbank, Redis-
 | Datenbank `tapir_<name>` und Rolle | bleiben | gelöscht (nur wenn der Name mit `tapir_` beginnt) |
 | Redis-Datenbanknummer | wird für neue Instanzen wieder frei, Inhalt bleibt | geleert und frei |
 | `/var/lib/tapir/<name>` | bleibt | gelöscht |
+| Bareos-Job (nur mit `BAREOS_CONFIG_DIR`) | gelöscht | gelöscht |
+| `/var/backups/tapir/<name>` | bleibt | bleibt |
 | nginx-Site | bleibt | gelöscht, auch der Link in `sites-enabled` (danach `nginx -t && systemctl reload nginx`) |
 
-`--purge` ist **nicht umkehrbar**. Vorher sichern: [Datensicherung](Betrieb#datensicherung).
+`--purge` ist **nicht umkehrbar**. Vorher sichern: `tapir-instance backup <name>` und
+`/var/backups/tapir/<name>` wegkopieren, siehe [Datensicherung](Betrieb-Datensicherung).
 Wiederherstellen nach einem `remove` ohne `--purge`: `<name>.env.removed` zurück nach
 `<name>.env` umbenennen und `tapir-instance upgrade <name>`. Hat inzwischen eine andere Instanz
 dieselbe Redis-Nummer bekommen, vorher `TAPIR_REDIS_DB` aus der Datei löschen; `upgrade` vergibt
@@ -427,6 +433,54 @@ dann eine freie.
 
 Gemeinsame Teile (Keycloak, Redis, `keycloak.env`) entfernt `tapir-instance` nie. `apt purge tapir`
 lässt Instanzen, Datenbanken und Daten ebenfalls stehen.
+
+## backup
+
+```sh
+tapir-instance backup <name>      # eine Instanz
+tapir-instance backup --shared    # gemeinsame Keycloak-Datenbank
+```
+
+Schreibt nach `/var/backups/tapir/<name>/` (root, `0700`, Dateien `0600`):
+
+| Datei | Inhalt |
+|---|---|
+| `tapir.dump` | `pg_dump -Fc` der Datenbank aus `DATABASE_CONNECTION` (auch eine entfernte; das Passwort geht über `PGPASSWORD`, nicht über die Befehlszeile) |
+| `realm.json` | `kc.sh export --realm <realm> --users same_file` im laufenden `tapir-keycloak`: Logins mit Passwort-Hashes, Rollen, Gruppen, Clients, SMTP, Theme. Fehlt bei einem externen Keycloak (Warnung) |
+| `backup.info` | Zeitpunkt, Domain, Realm, Image, Image-ID und Digest |
+
+`--shared` schreibt `/var/backups/tapir/_shared/keycloak.dump`. Jede Datei entsteht erst als
+`*.tmp`; nur bei Erfolg ersetzt sie die vorige. Exit-Code ≠ 0 bei jedem Fehler, damit Bareos
+den Job abbricht. Gedacht als `RunScript` vor dem Bareos-Job, genauso gut aus cron.
+
+## restore
+
+```sh
+tapir-instance restore <name> [--from <dir>] [--no-realm] [--yes]
+```
+
+Spielt `tapir.dump` (und `realm.json`) aus `/var/backups/tapir/<name>` oder `--from` zurück. Die
+env-Datei muss schon da sein, nach einem Totalverlust aus der Bareos-Sicherung. Fragt nach dem
+Namen der Instanz, ohne Terminal ist `--yes` Pflicht. Ablauf: Instanz anhalten, Datenbank löschen
+und neu anlegen, `pg_restore`; Realm löschen und aus dem Export anlegen, danach wie
+[`keycloak`](#keycloak) URLs, Secret, SMTP und Theme setzen; Cache leeren, `migrate`, Units,
+Start, Prüfungen. `--no-realm` lässt den Realm unverändert. Einzelheiten:
+[Datensicherung](Betrieb-Datensicherung#wiederherstellen).
+
+## bareos
+
+```sh
+tapir-instance bareos <name>                              # FileSet und Job auf stdout
+tapir-instance bareos --all                               # alle Instanzen und tapir-shared
+tapir-instance bareos --all --write /etc/bareos/bareos-dir.d
+```
+
+Erzeugt je Instanz ein FileSet und einen Job `tapir-<name>`, der vor dem Lesen
+`tapir-instance backup <name>` auf dem Client ausführt. Einstellungen aus `/etc/tapir/bareos.env`
+(Client, JobDefs, Zeitplan, Pool, Storage). `--write` legt `job/tapir-<name>.conf` und
+`fileset/tapir-<name>.conf` in einem `bareos-dir.d` ab und lädt den Director neu. Mit
+`BAREOS_CONFIG_DIR` tun `create` und `adopt` das von selbst, `remove` löscht die Dateien.
+Ausführlich: [Datensicherung mit Bareos](Betrieb-Datensicherung).
 
 ---
 
@@ -445,6 +499,10 @@ Für Tests und besondere Einrichtungen lassen sich Pfade und Systembefehle umbie
 | `SYSTEMCTL` | `systemctl` (z. B. `systemctl --user` für rootless Tests) |
 | `PSQL_ADMIN` | `runuser -u postgres -- psql -X -q -tA` |
 | `PG_HOST`, `PG_PORT` | `127.0.0.1`, `5432` |
+| `BACKUP_DIR` | `/var/backups/tapir` |
+| `BAREOS_ENV` | `/etc/tapir/bareos.env` |
+| `PG_DUMP`, `PG_RESTORE` | `pg_dump`, `pg_restore` (Instanz-Datenbank über `DATABASE_CONNECTION`) |
+| `PG_DUMP_ADMIN`, `PG_RESTORE_ADMIN` | `runuser -u postgres -- pg_dump`, `… pg_restore` (Keycloak-Datenbank, lokale Wiederherstellung) |
 | `CHOWN`, `RM_DATA` | `chown`, `rm -rf` |
 | `NGINX_TEST`, `NGINX_RELOAD` | `nginx -t`, `systemctl reload nginx` |
 | `TAPIR_IMAGE` | `ghcr.io/beerlesklopfer/wirgarten-tapir:latest` (Vorgabe für `create`/`adopt`) |
