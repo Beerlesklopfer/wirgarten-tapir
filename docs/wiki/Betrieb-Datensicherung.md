@@ -351,7 +351,8 @@ Director von Bareos selbst der getestete Weg. onesimus-dird ist noch nicht verö
 > zurück; so bleibt das Zertifikat dort aktuell. Konsolen und die Oberfläche Onesimus melden sich
 > später mit Zertifikaten aus einer eigenen CA an.
 > Stand: Die Bareos-Jobs dafür sind getestet; gRPC mit eigenem Zertifikat gibt es in onesimus-dird,
-> die Anmeldung per Client-Zertifikat ist noch nicht gebaut.
+> die Anmeldung per Client-Zertifikat ist noch nicht gebaut. onesimus-dird wird gerade weiter gebaut
+> und verändert: Direktiven, Vorgaben und Abläufe unten können sich noch ändern.
 
 ```mermaid
 flowchart LR
@@ -487,7 +488,8 @@ Daemon) und den Pool kurz aufbewahren.
 
 #### 3. onesimus-dird
 
-gRPC gibt es nur über TLS. Einträge im Director (`bareos-dir.d/director/*.conf`):
+gRPC gibt es nur über TLS. Einträge im Director (`bareos-dir.d/director/*.conf`), Stand 13.10.2026
+(in Entwicklung, maßgeblich ist die Dokumentation von onesimus-dird):
 
 | Direktive | Vorgabe | Bedeutung |
 |---|---|---|
