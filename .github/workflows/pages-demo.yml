@@ -1,0 +1,44 @@
+name: Publish demo pages
+
+# Static demo pages (e.g. the retention demo for FoodCoopX/wirgarten-tapir#1123) from the
+# folder pages/ to GitHub Pages. Kept apart from docs/ so that the MkDocs workflow does not run.
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - ".github/workflows/pages-demo.yml"
+      - "pages/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
