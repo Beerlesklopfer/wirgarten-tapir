@@ -151,10 +151,6 @@ jobs:
           </pre>
           HTML
 
-      - name: Add documentation pages
-        # Static pages next to the APT repository, e.g. the demo for #1123 under /demo-1123/
-        run: if [ -d docs/pages ]; then cp -r docs/pages/. site/; fi
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
