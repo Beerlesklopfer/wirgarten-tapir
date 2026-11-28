@@ -1,0 +1,3179 @@
+{
+ "generated": "2026-11-29",
+ "legal_forms": [
+  {
+   "key": "einzel",
+   "label": "Einzelunternehmen",
+   "hgb": "nur als Kaufmann (§ 1 HGB)"
+  },
+  {
+   "key": "gbr",
+   "label": "GbR",
+   "hgb": "nur als Kaufmann (§ 1 HGB)"
+  },
+  {
+   "key": "ev",
+   "label": "e.V.",
+   "hgb": "nein"
+  },
+  {
+   "key": "eg",
+   "label": "eG",
+   "hgb": "ja (§ 17 Abs. 2 GenG)"
+  },
+  {
+   "key": "gmbh",
+   "label": "GmbH / gGmbH / UG",
+   "hgb": "ja (§ 13 Abs. 3 GmbHG)"
+  }
+ ],
+ "norms": {
+  "dsgvo_5": {
+   "title": "Art. 5 Abs. 1 lit. c, e DSGVO",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de"
+  },
+  "dsgvo_17": {
+   "title": "Art. 17 DSGVO",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de"
+  },
+  "ao_147": {
+   "title": "§ 147 AO",
+   "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html"
+  },
+  "egao_19a": {
+   "title": "Art. 97 § 19a EGAO",
+   "url": "https://www.gesetze-im-internet.de/aoeg_1977/art_97__19a.html"
+  },
+  "hgb_257": {
+   "title": "§ 257 HGB",
+   "url": "https://www.gesetze-im-internet.de/hgb/__257.html"
+  },
+  "ustg_14b": {
+   "title": "§ 14b UStG",
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__14b.html"
+  },
+  "geng_30": {
+   "title": "§ 30 GenG",
+   "url": "https://www.gesetze-im-internet.de/geng/__30.html"
+  },
+  "geng_73": {
+   "title": "§ 73 GenG",
+   "url": "https://www.gesetze-im-internet.de/geng/__73.html"
+  },
+  "bgb_195": {
+   "title": "§ 195 BGB",
+   "url": "https://www.gesetze-im-internet.de/bgb/__195.html"
+  },
+  "bgb_199": {
+   "title": "§ 199 BGB",
+   "url": "https://www.gesetze-im-internet.de/bgb/__199.html"
+  },
+  "bgb_39": {
+   "title": "§ 39 BGB",
+   "url": "https://www.gesetze-im-internet.de/bgb/__39.html"
+  },
+  "epc_sdd": {
+   "title": "EPC SDD Core Rulebook 2025, 4.1",
+   "url": "https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2024-11/EPC016-06%202025%20SDD%20Core%20Rulebook%20version%201.0.pdf"
+  },
+  "inkasso": {
+   "title": "Inkassovereinbarung der Bank, Nr. 5.4 (Vertrag)",
+   "url": ""
+  }
+ },
+ "rules": {
+  "zweckentfall": {
+   "label": "Nach Zweckentfall",
+   "years": 0,
+   "start": "Ende der Mitgliedschaft bzw. des Vertrags und Abwicklung",
+   "norms": [
+    "dsgvo_5",
+    "dsgvo_17"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ]
+  },
+  "verjaehrung": {
+   "label": "Anspruchsnachweis (Verjährung)",
+   "years": 3,
+   "start": "Schluss des Jahres der Anspruchsentstehung",
+   "norms": [
+    "bgb_195",
+    "bgb_199",
+    "dsgvo_17"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "note": "Grund zur Aufbewahrung (Art. 17 Abs. 3 lit. e DSGVO), keine Pflicht."
+  },
+  "geschaeftsbrief": {
+   "label": "Geschäftsbrief / sonstige Unterlage",
+   "years": 6,
+   "start": "Schluss des Kalenderjahrs (Empfang/Absendung)",
+   "norms": [
+    "ao_147",
+    "hgb_257"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "note": "§ 257 HGB nur für Kaufleute; § 147 AO für alle Steuerpflichtigen."
+  },
+  "buchungsbeleg": {
+   "label": "Buchungsbeleg",
+   "years": 8,
+   "start": "Schluss des Kalenderjahrs, in dem der Beleg entstanden ist",
+   "norms": [
+    "ao_147",
+    "egao_19a",
+    "hgb_257"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "note": "Seit 1.1.2025 acht statt zehn Jahre (BEG IV)."
+  },
+  "rechnung": {
+   "label": "Rechnung",
+   "years": 8,
+   "start": "Schluss des Ausstellungsjahrs",
+   "norms": [
+    "ustg_14b"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ]
+  },
+  "sepa_mandat": {
+   "label": "SEPA-Mandat nach Erlöschen",
+   "years": 1.1666666666666667,
+   "start": "Fälligkeit der letzten Lastschrift",
+   "norms": [
+    "epc_sdd",
+    "inkasso"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "note": "14 Monate laut Inkassovereinbarung (Vertrag, kein Gesetz). Ob zusätzlich 6 oder 8 J.: offen."
+  },
+  "geng_unterlagen": {
+   "label": "Eintragungsunterlagen Mitgliederliste",
+   "years": 3,
+   "start": "Schluss des Austrittsjahrs",
+   "norms": [
+    "geng_30"
+   ],
+   "legal_forms": [
+    "eg"
+   ]
+  },
+  "geng_liste": {
+   "label": "Mitgliederliste (eG)",
+   "years": null,
+   "start": "–",
+   "norms": [
+    "geng_30"
+   ],
+   "legal_forms": [
+    "eg"
+   ],
+   "note": "Das Gesetz nennt keine Frist für die Liste selbst – zu klären."
+  },
+  "offen": {
+   "label": "Noch nicht zugeordnet",
+   "years": null,
+   "start": "–",
+   "norms": [],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ]
+  }
+ },
+ "models": [
+  {
+   "label": "account.EmailAddress",
+   "name": "EmailAddress",
+   "app": "account",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "AutoField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "user",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "email",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "verified",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "primary",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "user",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "account.EmailConfirmation",
+   "name": "EmailConfirmation",
+   "app": "account",
+   "group": "Zugang",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "AutoField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "email_address",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "created",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "sent",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "key",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "email_address",
+     "target": "account.EmailAddress",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "accounts.EmailChangeRequest",
+   "name": "EmailChangeRequest",
+   "app": "accounts",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "user",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "new_email",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "secret",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "user",
+     "target": "accounts.TapirUser",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "accounts.TapirUser",
+   "name": "TapirUser",
+   "app": "accounts",
+   "group": "Person",
+   "depth": 0,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "password",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_login",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "is_superuser",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "username",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "is_staff",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "is_active",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "date_joined",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "keycloak_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "first_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "email",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "phone_number",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "phone_number_landline",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "birthdate",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "street",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "street_2",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "postcode",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "city",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "country",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "form_of_address",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "preferred_language",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Ende aller Beziehungen (Verträge, Anteile, Mitgliedschaft)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "associations.AssociationMembership",
+   "name": "AssociationMembership",
+   "app": "associations",
+   "group": "Verträge und Anteile",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "type",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "start_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "end_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "cancellation_ts",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "membership_ended_mail_sent_on",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "ev"
+   ],
+   "trigger": "end_date / cancellation_ts (Austritt, § 39 BGB)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "authtoken.Token",
+   "name": "Token",
+   "app": "authtoken",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "key",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "user",
+     "type": "OneToOneField",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "created",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "user",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "bakery.BreadDelivery",
+   "name": "BreadDelivery",
+   "app": "bakery",
+   "group": "Verträge und Anteile",
+   "depth": 3,
+   "simulation": null,
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "year",
+     "type": "PositiveIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_week",
+     "type": "PositiveIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "subscription",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "slot_number",
+     "type": "PositiveIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "bread",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "subscription",
+     "target": "wirgarten.Subscription",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "bakery.PreferredBread",
+   "name": "PreferredBread",
+   "app": "bakery",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "OneToOneField",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "deliveries.DeliveryDonation",
+   "name": "DeliveryDonation",
+   "app": "deliveries",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "deliveries.Joker",
+   "name": "Joker",
+   "app": "deliveries",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "django_drf_filepond.StoredUpload",
+   "name": "StoredUpload",
+   "app": "django_drf_filepond",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "upload_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "file",
+     "type": "FileField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "uploaded",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "stored",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "uploaded_by",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "uploaded_by",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "django_drf_filepond.TemporaryUpload",
+   "name": "TemporaryUpload",
+   "app": "django_drf_filepond",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "upload_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "file_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "file",
+     "type": "FileField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "upload_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "uploaded",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "upload_type",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "uploaded_by",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "uploaded_by",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "django_drf_filepond.TemporaryUploadChunked",
+   "name": "TemporaryUploadChunked",
+   "app": "django_drf_filepond",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "upload_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "file_id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "upload_dir",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_chunk",
+     "type": "IntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "offset",
+     "type": "BigIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "total_size",
+     "type": "BigIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "upload_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "upload_complete",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_upload_time",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "uploaded_by",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "uploaded_by",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "log.LogEntry",
+   "name": "LogEntry",
+   "app": "log",
+   "group": "Protokoll",
+   "depth": 1,
+   "simulation": "blocks_protect",
+   "fields": [
+    {
+     "name": "id",
+     "type": "AutoField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_date",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "actor",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "user",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "log_class_type",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "actor",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    },
+    {
+     "field": "user",
+     "target": "accounts.TapirUser",
+     "on_delete": "PROTECT"
+    }
+   ],
+   "rules": [
+    "offen"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "offen"
+  },
+  {
+   "label": "payments.MemberCredit",
+   "name": "MemberCredit",
+   "app": "payments",
+   "group": "Zahlungen",
+   "depth": 2,
+   "simulation": "blocks_protect",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "due_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "amount",
+     "type": "DecimalField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "purpose",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "comment",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "settled_on",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "source",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "pickup_location",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "joker",
+     "type": "OneToOneField",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    },
+    {
+     "field": "joker",
+     "target": "deliveries.Joker",
+     "on_delete": "PROTECT"
+    }
+   ],
+   "rules": [
+    "buchungsbeleg"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Buchung bzw. Verrechnung",
+   "status": "Entwurf"
+  },
+  {
+   "label": "payments.MemberPaymentRhythm",
+   "name": "MemberPaymentRhythm",
+   "app": "payments",
+   "group": "Zahlungen",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "rhythm",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "valid_from",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "payments.PaymentExportExclusionPeriod",
+   "name": "PaymentExportExclusionPeriod",
+   "app": "payments",
+   "group": "Zahlungen",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "start_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "end_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "comment",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "socialaccount.SocialAccount",
+   "name": "SocialAccount",
+   "app": "socialaccount",
+   "group": "Zugang",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "AutoField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "user",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "provider",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "uid",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_login",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "date_joined",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "extra_data",
+     "type": "JSONField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "user",
+     "target": "accounts.TapirUser",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "socialaccount.SocialToken",
+   "name": "SocialToken",
+   "app": "socialaccount",
+   "group": "Zugang",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "AutoField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "app",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "account",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "token",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "token_secret",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "expires_at",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "account",
+     "target": "socialaccount.SocialAccount",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "solidarity_contribution.SolidarityContribution",
+   "name": "SolidarityContribution",
+   "app": "solidarity_contribution",
+   "group": "Verträge und Anteile",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "amount",
+     "type": "DecimalField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "start_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "end_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "trial_disabled",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "trial_end_date_override",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "cancellation_ts",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "tapir_mail.InternalRecipientCategoryRegistration",
+   "name": "InternalRecipientCategoryRegistration",
+   "app": "tapir_mail",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "member_extra_email",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "mail_category",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "is_registered",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    },
+    {
+     "field": "member_extra_email",
+     "target": "wirgarten.MemberExtraEmail",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.CoopShareTransaction",
+   "name": "CoopShareTransaction",
+   "app": "wirgarten",
+   "group": "Verträge und Anteile",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "admin_confirmed",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "auto_confirmed",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "transaction_type",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "quantity",
+     "type": "SmallIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "share_price",
+     "type": "DecimalField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "timestamp",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "valid_at",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "mandate_ref",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "transfer_member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    },
+    {
+     "field": "mandate_ref",
+     "target": "wirgarten.MandateReference",
+     "on_delete": "DO_NOTHING"
+    },
+    {
+     "field": "transfer_member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "buchungsbeleg",
+    "geng_unterlagen"
+   ],
+   "legal_forms": [
+    "eg"
+   ],
+   "trigger": "Austritt bzw. Kündigung der Anteile, Auseinandersetzung (§ 73 GenG)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.Deliveries",
+   "name": "Deliveries",
+   "app": "wirgarten",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "delivery_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "pickup_location",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.MandateReference",
+   "name": "MandateReference",
+   "app": "wirgarten",
+   "group": "Zahlungen",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "ref",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "start_ts",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "sepa_mandat"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Fälligkeit der letzten Lastschrift",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.Member",
+   "name": "Member",
+   "app": "wirgarten",
+   "group": "Person",
+   "depth": 1,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "tapiruser_ptr",
+     "type": "OneToOneField",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "account_owner",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "iban",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "sepa_consent",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "withdrawal_consent",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "privacy_consent",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "member_no",
+     "type": "IntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "is_student",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "pseudonym",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "has_received_membership_started_mail",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_same_as_billing_address",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_street",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_street_2",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_postcode",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_city",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_country",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_drop_off_location",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "tapiruser_ptr",
+     "target": "accounts.TapirUser",
+     "on_delete": "inherits"
+    }
+   ],
+   "rules": [
+    "zweckentfall",
+    "geng_liste"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Ende aller Beziehungen (Verträge, Anteile, Mitgliedschaft)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.MemberExtraEmail",
+   "name": "MemberExtraEmail",
+   "app": "wirgarten",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "email",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "first_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "confirmed_on",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "secret",
+     "type": "UUIDField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "receives_direct_mails",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.MemberPickupLocation",
+   "name": "MemberPickupLocation",
+   "app": "wirgarten",
+   "group": "Lieferung und Komfort",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "pickup_location",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "valid_from",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.OrderFeedback",
+   "name": "OrderFeedback",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 2,
+   "simulation": "deleted",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "waiting_list_entry",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "feedback_text",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "CASCADE"
+    },
+    {
+     "field": "waiting_list_entry",
+     "target": "wirgarten.WaitingListEntry",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.Payment",
+   "name": "Payment",
+   "app": "wirgarten",
+   "group": "Zahlungen",
+   "depth": 3,
+   "simulation": null,
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "due_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "mandate_ref",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "amount",
+     "type": "DecimalField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "status",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "transaction",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "excluded_from_export",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "type",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "subscription_payment_range_start",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "subscription_payment_range_end",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "pickup_location",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "coop_share_transaction",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "instalment_number",
+     "type": "PositiveSmallIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "calculation_explanation",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "mandate_ref",
+     "target": "wirgarten.MandateReference",
+     "on_delete": "DO_NOTHING"
+    },
+    {
+     "field": "coop_share_transaction",
+     "target": "wirgarten.CoopShareTransaction",
+     "on_delete": "SET_NULL"
+    }
+   ],
+   "rules": [
+    "buchungsbeleg"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Buchung (due_date)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.QuestionaireCancellationReasonResponse",
+   "name": "QuestionaireCancellationReasonResponse",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "reason",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "custom",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "timestamp",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.QuestionaireTrafficSourceResponse",
+   "name": "QuestionaireTrafficSourceResponse",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "timestamp",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.Subscription",
+   "name": "Subscription",
+   "app": "wirgarten",
+   "group": "Verträge und Anteile",
+   "depth": 2,
+   "simulation": "blocks_database",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "admin_confirmed",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "auto_confirmed",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "product",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "period",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "quantity",
+     "type": "PositiveSmallIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "start_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "end_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "cancellation_ts",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "mandate_ref",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "consent_ts",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "withdrawal_consent_ts",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "trial_disabled",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "trial_end_date_override",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "price_override",
+     "type": "DecimalField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "notice_period_duration",
+     "type": "IntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "notice_period_unit",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "cancellation_admin_confirmed",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "DO_NOTHING"
+    },
+    {
+     "field": "mandate_ref",
+     "target": "wirgarten.MandateReference",
+     "on_delete": "DO_NOTHING"
+    }
+   ],
+   "rules": [
+    "geschaeftsbrief",
+    "verjaehrung"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "end_date / cancellation_ts (Kündigung, Vertragsende)",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.WaitingListEntry",
+   "name": "WaitingListEntry",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 2,
+   "simulation": "blocks_protect",
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "member",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "first_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "last_name",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "phone_number",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "email",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "street",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "street_2",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "postcode",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "city",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "country",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "pseudonym",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "privacy_consent",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "number_of_coop_shares",
+     "type": "PositiveSmallIntegerField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "desired_start_date",
+     "type": "DateField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "comment",
+     "type": "TextField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "category",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "confirmation_link_key",
+     "type": "UUIDField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "link_sent_date",
+     "type": "DateTimeField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_same_as_billing_address",
+     "type": "BooleanField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_street",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_street_2",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_postcode",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_city",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_country",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "delivery_drop_off_location",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "member",
+     "target": "wirgarten.Member",
+     "on_delete": "PROTECT"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "Rücknahme bzw. Übernahme in einen Vertrag",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.WaitingListPickupLocationWish",
+   "name": "WaitingListPickupLocationWish",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 3,
+   "simulation": null,
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "waiting_list_entry",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "pickup_location",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "priority",
+     "type": "PositiveSmallIntegerField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "waiting_list_entry",
+     "target": "wirgarten.WaitingListEntry",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  },
+  {
+   "label": "wirgarten.WaitingListProductWish",
+   "name": "WaitingListProductWish",
+   "app": "wirgarten",
+   "group": "Warteliste und Umfragen",
+   "depth": 3,
+   "simulation": null,
+   "fields": [
+    {
+     "name": "id",
+     "type": "CharField",
+     "auto": "",
+     "relation": false
+    },
+    {
+     "name": "created_at",
+     "type": "DateTimeField",
+     "auto": "auto_now_add",
+     "relation": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DateTimeField",
+     "auto": "auto_now",
+     "relation": false
+    },
+    {
+     "name": "waiting_list_entry",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "product",
+     "type": "ForeignKey",
+     "auto": "",
+     "relation": true
+    },
+    {
+     "name": "quantity",
+     "type": "PositiveSmallIntegerField",
+     "auto": "",
+     "relation": false
+    }
+   ],
+   "relations": [
+    {
+     "field": "waiting_list_entry",
+     "target": "wirgarten.WaitingListEntry",
+     "on_delete": "CASCADE"
+    }
+   ],
+   "rules": [
+    "zweckentfall"
+   ],
+   "legal_forms": [
+    "einzel",
+    "gbr",
+    "ev",
+    "eg",
+    "gmbh"
+   ],
+   "trigger": "–",
+   "status": "Entwurf"
+  }
+ ],
+ "log_subclasses": [
+  "accounts.UpdateTapirUserLogEntry",
+  "associations.AssociationMembershipCreatedLogEntry",
+  "associations.AssociationMembershipDeletedLogEntry",
+  "associations.AssociationMembershipUpdatedLogEntry",
+  "coop.CoopSharesCancelledDuringTrialLogEntry",
+  "coop.CoopSharesCancelledLogEntry",
+  "coop.CoopSharesPurchasedLogEntry",
+  "coop.CoopSharesRevokedLogEntry",
+  "deliveries.DeliveryDonationCancelledLogEntry",
+  "deliveries.DeliveryDonationUsedLogEntry",
+  "deliveries.JokerCancelledLogEntry",
+  "deliveries.JokerUsedLogEntry",
+  "log.EmailLogEntry",
+  "log.TextLogEntry",
+  "payments.MemberCreditCreatedLogEntry",
+  "payments.MemberCreditSettledLogEntry",
+  "payments.MemberPaymentRhythmChangeLogEntry",
+  "payments.PaymentExportExclusionPeriodCreatedLogEntry",
+  "payments.PaymentExportExclusionPeriodDeletedLogEntry",
+  "payments.PaymentExportExclusionPeriodUpdatedLogEntry",
+  "pickup_locations.MemberDeliveryAddressChangedLogEntry",
+  "pickup_locations.PickupLocationChangedLogEntry",
+  "solidarity_contribution.SolidarityContributionChangedLogEntry",
+  "subscriptions.SubscriptionChangedLogEntry",
+  "subscriptions.SubscriptionPriceChangedLogEntry",
+  "subscriptions.SubscriptionTrialChangedLogEntry",
+  "subscriptions.SubscriptionsRevokedLogEntry",
+  "utils.CoopSharesImportUpdatedLogEntry",
+  "utils.CoopSharesImportedLogEntry",
+  "utils.MemberImportUpdatedLogEntry",
+  "utils.MemberImportedLogEntry",
+  "utils.SubscriptionImportUpdatedLogEntry",
+  "utils.SubscriptionImportedLogEntry",
+  "waiting_list.WaitingListChangeConfirmedLogEntry",
+  "wirgarten.EditFuturePaymentLogEntry",
+  "wirgarten.MemberExtraEmailConfirmedLogEntry",
+  "wirgarten.MemberExtraEmailCreatedLogEntry",
+  "wirgarten.MemberExtraEmailDeletedLogEntry",
+  "wirgarten.MemberExtraEmailSubscriptionsChangedLogEntry",
+  "wirgarten.MemberExtraEmailUpdatedLogEntry",
+  "wirgarten.MemberUnsubscribedFromMailingListsLogEntry",
+  "wirgarten.ReceivedCoopSharesLogEntry",
+  "wirgarten.SubscriptionChangeLogEntry",
+  "wirgarten.TransferCoopSharesLogEntry"
+ ],
+ "copies": [
+  {
+   "label": "tapir_mail.EmailDispatch",
+   "note": "Empfänger und Mail-Tokens als Kopie"
+  },
+  {
+   "label": "tapir_mail.ExternalRecipient / StaticSegmentRecipient",
+   "note": "Adressen ohne Fremdschlüssel"
+  },
+  {
+   "label": "wirgarten.ScheduledTask",
+   "note": "personenbezogene Daten in task_args/task_kwargs"
+  },
+  {
+   "label": "wirgarten.ExportedFile, PaymentTransaction",
+   "note": "CSV/XML-Exporte mit Daten mehrerer Mitglieder (IBAN)"
+  },
+  {
+   "label": "log.LogEntry (HStore/Texte)",
+   "note": "alte und neue Werte als Kopie"
+  }
+ ]
+}
