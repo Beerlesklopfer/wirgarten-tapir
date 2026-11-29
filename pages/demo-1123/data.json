@@ -84,29 +84,36 @@
  "rules": {
   "zweckentfall": {
    "label": "Nach Zweckentfall",
-   "years": 0,
-   "start": "Ende der Mitgliedschaft bzw. des Vertrags und Abwicklung",
+   "duration": 0,
+   "unit": "years",
+   "start": "datum",
+   "start_text": "Ende der Mitgliedschaft bzw. des Vertrags und Abwicklung",
    "norms": [
     "dsgvo_5",
     "dsgvo_17"
    ],
+   "norms_hgb": [],
    "legal_forms": [
     "einzel",
     "gbr",
     "ev",
     "eg",
     "gmbh"
-   ]
+   ],
+   "note": "Kein Archiv: wird beim Entfernen sofort gelöscht."
   },
   "verjaehrung": {
    "label": "Anspruchsnachweis (Verjährung)",
-   "years": 3,
-   "start": "Schluss des Jahres der Anspruchsentstehung",
+   "duration": 3,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "Schluss des Jahres der Anspruchsentstehung (und Kenntnis, § 199 BGB)",
    "norms": [
     "bgb_195",
     "bgb_199",
     "dsgvo_17"
    ],
+   "norms_hgb": [],
    "legal_forms": [
     "einzel",
     "gbr",
@@ -118,10 +125,14 @@
   },
   "geschaeftsbrief": {
    "label": "Geschäftsbrief / sonstige Unterlage",
-   "years": 6,
-   "start": "Schluss des Kalenderjahrs (Empfang/Absendung)",
+   "duration": 6,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "Schluss des Kalenderjahrs (Empfang/Absendung)",
    "norms": [
-    "ao_147",
+    "ao_147"
+   ],
+   "norms_hgb": [
     "hgb_257"
    ],
    "legal_forms": [
@@ -130,16 +141,19 @@
     "ev",
     "eg",
     "gmbh"
-   ],
-   "note": "§ 257 HGB nur für Kaufleute; § 147 AO für alle Steuerpflichtigen."
+   ]
   },
   "buchungsbeleg": {
    "label": "Buchungsbeleg",
-   "years": 8,
-   "start": "Schluss des Kalenderjahrs, in dem der Beleg entstanden ist",
+   "duration": 8,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "Schluss des Kalenderjahrs, in dem der Beleg entstanden ist",
    "norms": [
     "ao_147",
-    "egao_19a",
+    "egao_19a"
+   ],
+   "norms_hgb": [
     "hgb_257"
    ],
    "legal_forms": [
@@ -151,29 +165,17 @@
    ],
    "note": "Seit 1.1.2025 acht statt zehn Jahre (BEG IV)."
   },
-  "rechnung": {
-   "label": "Rechnung",
-   "years": 8,
-   "start": "Schluss des Ausstellungsjahrs",
-   "norms": [
-    "ustg_14b"
-   ],
-   "legal_forms": [
-    "einzel",
-    "gbr",
-    "ev",
-    "eg",
-    "gmbh"
-   ]
-  },
   "sepa_mandat": {
    "label": "SEPA-Mandat nach Erlöschen",
-   "years": 1.1666666666666667,
-   "start": "Fälligkeit der letzten Lastschrift",
+   "duration": 14,
+   "unit": "months",
+   "start": "datum",
+   "start_text": "Fälligkeit der letzten Lastschrift",
    "norms": [
     "epc_sdd",
     "inkasso"
    ],
+   "norms_hgb": [],
    "legal_forms": [
     "einzel",
     "gbr",
@@ -185,32 +187,41 @@
   },
   "geng_unterlagen": {
    "label": "Eintragungsunterlagen Mitgliederliste",
-   "years": 3,
-   "start": "Schluss des Austrittsjahrs",
+   "duration": 3,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "Schluss des Austrittsjahrs",
    "norms": [
     "geng_30"
    ],
+   "norms_hgb": [],
    "legal_forms": [
     "eg"
    ]
   },
   "geng_liste": {
    "label": "Mitgliederliste (eG)",
-   "years": null,
-   "start": "–",
+   "duration": null,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "–",
    "norms": [
     "geng_30"
    ],
+   "norms_hgb": [],
    "legal_forms": [
     "eg"
    ],
-   "note": "Das Gesetz nennt keine Frist für die Liste selbst – zu klären."
+   "note": "Das Gesetz nennt keine Frist für die Liste selbst – zu klären (lesbarer Bestand statt Archiv?)."
   },
   "offen": {
    "label": "Noch nicht zugeordnet",
-   "years": null,
-   "start": "–",
+   "duration": null,
+   "unit": "years",
+   "start": "jahresende",
+   "start_text": "–",
    "norms": [],
+   "norms_hgb": [],
    "legal_forms": [
     "einzel",
     "gbr",
@@ -219,6 +230,13 @@
     "gmbh"
    ]
   }
+ },
+ "kaufmann_default": {
+  "einzel": false,
+  "gbr": false,
+  "ev": false,
+  "eg": true,
+  "gmbh": true
  },
  "models": [
   {
@@ -278,6 +296,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -337,6 +357,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -402,6 +424,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -557,6 +581,17 @@
     "gmbh"
    ],
    "trigger": "Ende aller Beziehungen (Verträge, Anteile, Mitgliedschaft)",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": [
+    "id",
+    "first_name",
+    "last_name",
+    "street",
+    "street_2",
+    "postcode",
+    "city",
+    "country"
+   ],
    "status": "Entwurf"
   },
   {
@@ -636,6 +671,15 @@
     "ev"
    ],
    "trigger": "end_date / cancellation_ts (Austritt, § 39 BGB)",
+   "event_field": "end_date",
+   "keep": [
+    "id",
+    "member",
+    "type",
+    "start_date",
+    "end_date",
+    "cancellation_ts"
+   ],
    "status": "Entwurf"
   },
   {
@@ -683,6 +727,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -760,6 +806,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -813,6 +861,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -872,6 +922,12 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "date",
+   "keep": [
+    "id",
+    "member",
+    "date"
+   ],
    "status": "Entwurf"
   },
   {
@@ -931,6 +987,12 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "date",
+   "keep": [
+    "id",
+    "member",
+    "date"
+   ],
    "status": "Entwurf"
   },
   {
@@ -990,6 +1052,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1061,6 +1125,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1150,6 +1216,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1214,6 +1282,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "offen"
   },
   {
@@ -1320,6 +1390,18 @@
     "gmbh"
    ],
    "trigger": "Buchung bzw. Verrechnung",
+   "event_field": "due_date",
+   "keep": [
+    "id",
+    "created_at",
+    "due_date",
+    "member",
+    "amount",
+    "purpose",
+    "settled_on",
+    "source",
+    "joker"
+   ],
    "status": "Entwurf"
   },
   {
@@ -1385,6 +1467,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1456,6 +1540,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1527,6 +1613,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1592,6 +1680,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1681,6 +1771,15 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "end_date",
+   "keep": [
+    "id",
+    "member",
+    "amount",
+    "start_date",
+    "end_date",
+    "cancellation_ts"
+   ],
    "status": "Entwurf"
   },
   {
@@ -1757,6 +1856,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -1871,6 +1972,20 @@
     "eg"
    ],
    "trigger": "Austritt bzw. Kündigung der Anteile, Auseinandersetzung (§ 73 GenG)",
+   "event_field": "valid_at",
+   "keep": [
+    "id",
+    "created_at",
+    "transaction_type",
+    "member",
+    "quantity",
+    "share_price",
+    "timestamp",
+    "valid_at",
+    "mandate_ref",
+    "transfer_member",
+    "admin_confirmed"
+   ],
    "status": "Entwurf"
   },
   {
@@ -1936,6 +2051,13 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "delivery_date",
+   "keep": [
+    "id",
+    "member",
+    "delivery_date",
+    "pickup_location"
+   ],
    "status": "Entwurf"
   },
   {
@@ -1995,6 +2117,13 @@
     "gmbh"
    ],
    "trigger": "Fälligkeit der letzten Lastschrift",
+   "event_field": "(berechnet: Fälligkeit der letzten Lastschrift)",
+   "keep": [
+    "ref",
+    "member",
+    "start_ts",
+    "created_at"
+   ],
    "status": "Entwurf"
   },
   {
@@ -2133,6 +2262,12 @@
     "gmbh"
    ],
    "trigger": "Ende aller Beziehungen (Verträge, Anteile, Mitgliedschaft)",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": [
+    "tapiruser_ptr",
+    "member_no",
+    "created_at"
+   ],
    "status": "Entwurf"
   },
   {
@@ -2222,6 +2357,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -2287,6 +2424,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -2357,6 +2496,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -2487,6 +2628,21 @@
     "gmbh"
    ],
    "trigger": "Buchung (due_date)",
+   "event_field": "due_date",
+   "keep": [
+    "id",
+    "created_at",
+    "due_date",
+    "mandate_ref",
+    "amount",
+    "status",
+    "type",
+    "transaction",
+    "subscription_payment_range_start",
+    "subscription_payment_range_end",
+    "coop_share_transaction",
+    "instalment_number"
+   ],
    "status": "Entwurf"
   },
   {
@@ -2558,6 +2714,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -2617,6 +2775,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -2778,6 +2938,23 @@
     "gmbh"
    ],
    "trigger": "end_date / cancellation_ts (Kündigung, Vertragsende)",
+   "event_field": "end_date",
+   "keep": [
+    "id",
+    "created_at",
+    "member",
+    "product",
+    "period",
+    "quantity",
+    "start_date",
+    "end_date",
+    "cancellation_ts",
+    "cancellation_admin_confirmed",
+    "mandate_ref",
+    "consent_ts",
+    "withdrawal_consent_ts",
+    "price_override"
+   ],
    "status": "Entwurf"
   },
   {
@@ -2975,6 +3152,8 @@
     "gmbh"
    ],
    "trigger": "Rücknahme bzw. Übernahme in einen Vertrag",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -3040,6 +3219,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   },
   {
@@ -3105,6 +3286,8 @@
     "gmbh"
    ],
    "trigger": "–",
+   "event_field": "deleted_at (Entfernungsdatum)",
+   "keep": null,
    "status": "Entwurf"
   }
  ],
@@ -3173,7 +3356,7 @@
   },
   {
    "label": "log.LogEntry (HStore/Texte)",
-   "note": "alte und neue Werte als Kopie"
+   "note": "alte und neue Werte als Kopie; Einträge über Dritte (actor) nicht mitlöschen"
   }
  ]
 }

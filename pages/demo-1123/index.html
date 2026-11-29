@@ -20,16 +20,17 @@
   h2 { font-size: 1.15rem; margin: 32px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
   .banner { border: 2px solid var(--warn); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
   .muted { color: var(--muted); }
-  .forms { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 5; }
+  .forms { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 5; }
   .forms button { font: inherit; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
   .forms button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .forms label { margin-left: 8px; }
   .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 120px; }
   .stat b { display: block; font-size: 1.3rem; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; font-size: .9rem; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0003; display: inline-block; }
-  #diagram { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: auto; }
+  .diagram { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: auto; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
   .bucket { display: flex; align-items: center; gap: 8px; margin: 20px 0 8px; font-size: 1rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 8px; padding: 12px; scroll-margin-top: 70px; }
@@ -45,41 +46,60 @@
   a { color: var(--accent); }
   code { font-size: .85em; }
   .wide { overflow-x: auto; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Tapir: Netz am Benutzer und Aufbewahrungsfristen</h1>
-  <p class="muted">Demo zur Planung von <a href="https://github.com/FoodCoopX/wirgarten-tapir/issues/1123">#1123</a> (DSGVO-konforme Löschung). Modelle und Verweise sind aus dem Code erzeugt, Stand <span id="generated"></span>.</p>
-  <div class="banner"><b>Entwurf, nicht rechtlich geprüft.</b> Die Zuordnung von Fristen zu Modellen ist ein Vorschlag zur Diskussion. Die Normen sind verlinkt und im Wortlaut geprüft; ihre Anwendung auf den einzelnen Betrieb muss ein Steuerbüro, Prüfverband oder Jurist bestätigen. Grundsatz der Demo: gelöscht wird der <b>komplette Datensatz</b>, wenn die längste Frist abgelaufen ist und nichts mehr auf ihn verweist.</div>
+  <h1>Tapir: Löschen und Aufbewahren von Mitgliederdaten</h1>
+  <p class="muted">Arbeitshilfe zur Planung von <a href="https://github.com/FoodCoopX/wirgarten-tapir/issues/1123">#1123</a> (DSGVO-konforme Löschung). Modelle und Verweise sind aus dem Code erzeugt, Stand <span id="generated">2026-11-29</span>. Fassung nach dem Gutachten vom 29.11.2026.</p>
+  <div class="banner"><b>WIP · Entwurf, nicht rechtlich geprüft.</b> Fristen, Feldlisten und Zuordnungen sind Vorschläge zur Diskussion. Die Normen sind verlinkt und im Wortlaut geprüft; ihre Anwendung auf den einzelnen Betrieb muss ein Steuerbüro, Prüfverband oder Jurist bestätigen.</div>
 
-  <div class="forms" id="forms" role="group" aria-label="Betriebsform"></div>
+  <h2>So funktioniert das Konzept</h2>
+  <div class="two">
+    <div>
+      <div class="diagram" id="flow"></div>
+    </div>
+    <div>
+      <ul>
+        <li><b>Entfernen:</b> Ein Datensatz verschwindet sofort aus dem Betrieb (Schema <code>public</code>).</li>
+        <li><b>Archiv:</b> Nur aufbewahrungspflichtige Tabellen legen dabei per Datenbank-Trigger eine Kopie im Schema <code>archive</code> ab – ohne Beziehungen, nur mit den Feldern, die der Aufbewahrungszweck braucht. Jede Kopie bekommt ihre eigene Frist.</li>
+        <li><b>Endgültig löschen:</b> Ein nächtlicher Job löscht Kopien nach Ablauf der Frist. Kopien ohne Frist („offen“) und gesperrte Kopien bleiben und erscheinen auf einer Prüfliste.</li>
+        <li><b>Zugang:</b> Kein Alltagszugriff. Auskunft, Betriebsprüfung, Rechtsanspruch und Übergabe laufen über ein Kommandozeilen-Werkzeug auf Veranlassung der Solawi (JSON + PDF), mit Vier-Augen-Prinzip und einem Leseprotokoll, das die Solawi einsehen kann.</li>
+        <li><b>Backups:</b> Die tatsächliche Löschfrist ist die Frist im Archiv plus die Aufbewahrung im Backup.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="forms" id="forms" role="group" aria-label="Rechtsform"></div>
   <div id="formInfo" class="muted"></div>
   <div class="stats" id="stats"></div>
 
   <h2>Netz am Benutzer</h2>
-  <p class="muted">Alle Modelle, die direkt oder über mehrere Stufen auf <code>TapirUser</code>/<code>Member</code> verweisen. Farbe = wirksame Frist für die gewählte Betriebsform (eigene Frist oder verlängert durch Datensätze, die auf das Modell verweisen). Kanten zeigen das <code>on_delete</code>. Klick auf ein Modell öffnet seine Prüfkarte.</p>
+  <p class="muted">Alle Modelle, die direkt oder über mehrere Stufen auf <code>TapirUser</code>/<code>Member</code> verweisen. Farbe = Frist der Archivkopie für die gewählte Rechtsform (grün = kein Archiv, wird sofort gelöscht). Kanten zeigen das <code>on_delete</code>. Klick auf ein Modell öffnet seine Prüfkarte.</p>
   <div class="legend" id="legend"></div>
-  <div id="diagram">Diagramm wird geladen …</div>
+  <div class="diagram" id="diagram">Diagramm wird geladen …</div>
 
-  <h2>Prüfkarten je Modell, gruppiert nach Löschfrist</h2>
-  <p class="muted">Gruppiert nach der wirksamen Frist für die gewählte Betriebsform, längste zuerst.</p>
+  <h2>Prüfkarten je Modell, gruppiert nach Frist</h2>
+  <p class="muted">Längste Frist zuerst. Jede Karte zeigt, ob der Datensatz ins Archiv geht, ab welcher Spalte die Frist läuft und welche Felder in die Archivkopie übernommen werden (Entwurf der Feldliste).</p>
   <div id="cards"></div>
 
   <h2>Kopien ohne Fremdschlüssel</h2>
-  <p class="muted">Diese Stellen enthalten Mitgliederdaten, hängen aber nicht über Fremdschlüssel am Benutzer. Das Netz allein findet sie nicht.</p>
+  <p class="muted">Diese Stellen enthalten Mitgliederdaten, hängen aber nicht über Fremdschlüssel am Benutzer. Der Trigger erreicht sie nicht; sie brauchen eigene Regeln.</p>
   <ul id="copies"></ul>
 
   <h2>Regeln und Normen</h2>
   <div class="wide"><table id="rules"></table></div>
 
-  <h2>Weitere Punkte des Plans</h2>
-  <ul>
-    <li><b>Kündigung als Fristauslöser:</b> Kündigung → Vertragsende → Abwicklung → Schluss des Kalenderjahrs → Frist → Löschung.</li>
-    <li><b>Datensicherung:</b> tatsächliche Löschfrist = Frist in Tapir + Aufbewahrung im Backup; Löschungen nach einem Restore erneut anwenden.</li>
-    <li><b>Kündigung des Hostings durch eine Solawi:</b> Export zur Übergabe, Löschung beim bisherigen Hoster inklusive Backups, Löschprotokoll zur Entlastung.</li>
-  </ul>
-  <p class="muted">Quelle der Daten: <code>data.json</code> neben dieser Seite.</p>
+  <h2>Begriffe</h2>
+  <table>
+    <tr><th>Begriff</th><th>Bedeutung</th></tr>
+    <tr><td>Entfernen</td><td>Datensatz verschwindet aus dem Betrieb; ggf. Kopie ins Archiv</td></tr>
+    <tr><td>Endgültig löschen</td><td>Löschung nach Art. 17 DSGVO: Archivkopie wird nach Fristablauf entfernt</td></tr>
+    <tr><td>Archiv</td><td>Datenbankschema <code>archive</code> mit gesperrten Kopien – nicht das Backup</td></tr>
+    <tr><td>Fristbeginn</td><td>Spalte des Datensatzes, ab der die Frist läuft, und Fristart (Jahresende oder Datum)</td></tr>
+    <tr><td>Kaufmann</td><td>HGB gilt: eG und GmbH immer, Einzelunternehmen und GbR je nach Umfang (§ 1 HGB)</td></tr>
+  </table>
 </main>
 
 <script type="module">
@@ -87,55 +107,38 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.es
 mermaid.initialize({ startOnLoad: false, securityLevel: "loose", flowchart: { htmlLabels: true } });
 
 const data = await (await fetch("data.json")).json();
-document.getElementById("generated").textContent = data.generated;
 const byLabel = Object.fromEntries(data.models.map(m => [m.label, m]));
 const referrers = {};
 for (const m of data.models) for (const r of m.relations) (referrers[r.target] ||= []).push({ from: m.label, field: r.field, on_delete: r.on_delete });
+const kaufmann = { ...data.kaufmann_default };
 
 const BUCKETS = [
-  { key: "na", label: "nicht relevant für diese Form", color: "#eceff1" },
-  { key: "unknown", label: "offen / keine Frist gefunden", color: "#ffe08a" },
-  { key: "0", label: "nach Zweckentfall", color: "#b7e4c7" },
-  { key: "3", label: "bis 3 Jahre", color: "#fde2c8" },
-  { key: "6", label: "bis 6 Jahre", color: "#f8b88b" },
-  { key: "8", label: "bis 8 Jahre", color: "#ef8354" },
-  { key: "10", label: "über 8 Jahre", color: "#c0392b" },
+  { key: "na", label: "nicht relevant für diese Rechtsform", color: "#eceff1" },
+  { key: "unknown", label: "Archiv, Frist offen (Prüfliste)", color: "#ffe08a" },
+  { key: "0", label: "kein Archiv – sofort gelöscht", color: "#b7e4c7" },
+  { key: "36", label: "Archiv bis 3 Jahre", color: "#fde2c8" },
+  { key: "72", label: "Archiv bis 6 Jahre", color: "#f8b88b" },
+  { key: "96", label: "Archiv bis 8 Jahre", color: "#ef8354" },
+  { key: "max", label: "Archiv über 8 Jahre", color: "#c0392b" },
 ];
-const bucketOf = r => r.na ? "na" : r.years === null ? "unknown" : r.years === 0 ? "0" : r.years <= 3 ? "3" : r.years <= 6 ? "6" : r.years <= 8 ? "8" : "10";
+const months = r => r.duration === null ? null : r.unit === "months" ? r.duration : r.duration * 12;
+const bucketOf = r => r.na ? "na" : r.months === null ? "unknown" : r.months === 0 ? "0" : r.months <= 36 ? "36" : r.months <= 72 ? "72" : r.months <= 96 ? "96" : "max";
 const colorOf = r => BUCKETS.find(b => b.key === bucketOf(r)).color;
-const fmtYears = y => y === null ? "offen" : y === 0 ? "nach Zweckentfall" : y < 2 ? `${Math.round(y * 12)} Monate` : `${y} Jahre`;
+const fmtMonths = m => m === null ? "offen" : m === 0 ? "kein Archiv" : m % 12 === 0 ? `${m / 12} Jahre` : `${m} Monate`;
 const nodeId = label => label.replace(/[^A-Za-z0-9]/g, "_");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function ownRetention(m, form) {
-  if (!m.legal_forms.includes(form)) return { na: true, years: null, rules: [] };
+// Retention of the archive copy: the longest applicable rule wins; an open rule keeps it open
+function retention(m, form) {
+  if (!m.legal_forms.includes(form)) return { na: true, months: null, rules: [] };
   const rules = m.rules.filter(k => data.rules[k].legal_forms.includes(form));
-  const years = rules.map(k => data.rules[k].years);
-  // A rule without a legal period ("offen") makes the whole model open: it must not be hidden by a shorter rule
-  const unknown = years.includes(null) || rules.length === 0;
-  const numeric = years.filter(y => y !== null);
-  return { na: false, rules, unknown, years: unknown ? null : Math.max(...numeric) };
+  const values = rules.map(k => months(data.rules[k]));
+  const open = values.includes(null) || rules.length === 0;
+  return { na: false, rules, months: open ? null : Math.max(...values) };
 }
-// Effective period: the record stays as long as any record that points to it (complete records only).
-// Multi-table inheritance counts too: the parent row (TapirUser) is the same person as the child (Member).
-function effective(label, form, seen = new Set()) {
-  const m = byLabel[label];
-  const own = ownRetention(m, form);
-  if (own.na || own.years === null || seen.has(label)) return { ...own, path: [] };
-  seen.add(label);
-  let best = { years: own.years, path: [] };
-  for (const ref of referrers[label] || []) {
-    if (!byLabel[ref.from]) continue;
-    const e = effective(ref.from, form, new Set(seen));
-    if (e.na) continue;
-    // A referring record without a known period keeps this record open as well
-    if (e.years === null) { best = { years: null, path: [ref.from, ...e.path] }; break; }
-    if (e.years > best.years) best = { years: e.years, path: [ref.from, ...e.path] };
-  }
-  return { ...own, years: best.years, path: best.path, via: best.path[0] || null };
-}
+const rulesWithNorms = (keys, form) => [...new Set(keys.flatMap(k => [...data.rules[k].norms, ...(kaufmann[form] ? data.rules[k].norms_hgb : [])]))];
 
-let form = data.legal_forms[3].key;
+let form = "eg";
 const formsEl = document.getElementById("forms");
 for (const f of data.legal_forms) {
   const b = document.createElement("button");
@@ -143,11 +146,20 @@ for (const f of data.legal_forms) {
   b.onclick = () => { form = f.key; render(); };
   formsEl.append(b);
 }
+const kLabel = document.createElement("label");
+kLabel.innerHTML = `<input type="checkbox" id="kaufmann"> Kaufmann (HGB)`;
+formsEl.append(kLabel);
+const kBox = kLabel.querySelector("input");
+kBox.onchange = () => { kaufmann[form] = kBox.checked; render(); };
+
 document.getElementById("legend").innerHTML = BUCKETS.map(b => `<span><i class="swatch" style="background:${b.color}"></i>${b.label}</span>`).join("");
-document.getElementById("copies").innerHTML = data.copies.map(c => `<li><code>${esc(c.label)}</code>: ${esc(c.note)}</li>`).join("");
+document.getElementById("copies").innerHTML = data.copies.map(c => `<li><code>${esc(c.label)}</code>: ${esc(c.note)} – <span class="status-offen">Regel offen</span></li>`).join("");
 const normLink = k => { const n = data.norms[k]; return n.url ? `<a href="${n.url}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title); };
-document.getElementById("rules").innerHTML = "<tr><th>Regel</th><th>Frist</th><th>Beginn</th><th>Betriebsformen</th><th>Normen</th><th>Hinweis</th></tr>" +
-  Object.entries(data.rules).map(([k, r]) => `<tr><td>${esc(r.label)}</td><td>${fmtYears(r.years)}</td><td>${esc(r.start)}</td><td>${r.legal_forms.map(f => data.legal_forms.find(x => x.key === f).label).join(", ")}</td><td>${r.norms.map(normLink).join("<br>")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
+
+function renderRules() {
+  document.getElementById("rules").innerHTML = "<tr><th>Regel</th><th>Frist</th><th>Fristart</th><th>Beginn</th><th>Rechtsformen</th><th>Normen</th><th>Hinweis</th></tr>" +
+    Object.entries(data.rules).map(([k, r]) => `<tr><td>${esc(r.label)}</td><td>${fmtMonths(months(r))}</td><td>${r.start === "jahresende" ? "ab Jahresende" : "ab Datum"}</td><td>${esc(r.start_text)}</td><td>${r.legal_forms.map(f => data.legal_forms.find(x => x.key === f).label).join(", ")}</td><td>${[...r.norms, ...r.norms_hgb.map(n => n)].map(n => normLink(n) + (r.norms_hgb.includes(n) ? " <span class='chip'>nur Kaufmann</span>" : "")).join("<br>")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
+}
 
 function diagramCode() {
   const lines = ["flowchart RL"];
@@ -162,73 +174,91 @@ function diagramCode() {
   lines.push(`  LogSubclasses -->|"inherits"| ${nodeId("log.LogEntry")}`);
   for (const m of data.models) for (const r of m.relations) lines.push(`  ${nodeId(m.label)} -->|"${r.field} ${r.on_delete}"| ${nodeId(r.target)}`);
   for (const m of data.models) {
-    const e = effective(m.label, form);
-    lines.push(`  style ${nodeId(m.label)} fill:${colorOf(e)},stroke:#333,color:#111`);
+    lines.push(`  style ${nodeId(m.label)} fill:${colorOf(retention(m, form))},stroke:#333,color:#111`);
     lines.push(`  click ${nodeId(m.label)} href "#card-${nodeId(m.label)}"`);
   }
-  lines.push(`  style LogSubclasses fill:${colorOf({ years: null })},stroke:#333,color:#111`);
+  lines.push(`  style LogSubclasses fill:${colorOf({ months: null })},stroke:#333,color:#111`);
   lines.push(`  click LogSubclasses href "#card-log_subclasses"`);
   return lines.join("\n");
 }
 
 function card(m) {
-  const e = effective(m.label, form);
-  const own = ownRetention(m, form);
-  const ret = e.na ? "nicht relevant für diese Betriebsform" : fmtYears(e.years);
-  const chain = e.path.length ? `<div>${e.years === null ? "offen" : "verlängert"} über ${[m.label, ...e.path].map(l => `<a href="#card-${nodeId(l)}">${esc(byLabel[l].name)}</a>`).join(" ← ")} (eigene Frist: ${fmtYears(own.years)})</div>` : "";
-  const rules = own.rules.map(k => `<span class="chip" title="${esc(data.rules[k].note || "")}">${esc(data.rules[k].label)}: ${fmtYears(data.rules[k].years)}</span>`).join("") || "–";
-  const norms = [...new Set(own.rules.flatMap(k => data.rules[k].norms))].map(normLink).join(", ") || "–";
-  const rels = m.relations.map(r => `<tr><td>${esc(r.field)}</td><td><a href="#card-${nodeId(r.target)}">${esc(r.target)}</a></td><td>${esc(r.on_delete)}</td></tr>`).join("");
-  const refs = (referrers[m.label] || []).map(r => `<tr><td><a href="#card-${nodeId(r.from)}">${esc(r.from)}</a></td><td>${esc(r.field)}</td><td>${esc(r.on_delete)}</td></tr>`).join("");
-  const fields = m.fields.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(f.type)}${f.auto ? ` <span class="chip">${f.auto}</span>` : ""}</td><td>☐</td></tr>`).join("");
-  const sim = { deleted: "wird mitgelöscht (CASCADE)", set_null: "bleibt, Verweis wird geleert", blocks_protect: "blockiert das Löschen (PROTECT)", blocks_database: "blockiert das Löschen (DO_NOTHING)" }[m.simulation] || "nicht betroffen";
-  return `<article class="card" id="card-${nodeId(m.label)}" style="border-left-color:${colorOf(e)}">
+  const r = retention(m, form);
+  const archived = !r.na && r.months !== 0;
+  let head;
+  if (r.na) head = "nicht relevant für diese Rechtsform";
+  else if (!archived) head = "Beim Entfernen: sofort gelöscht (kein Archiv)";
+  else head = `Beim Entfernen: ins Archiv · Frist ${fmtMonths(r.months)}${r.months === null ? " → Prüfliste" : ""}`;
+  const startKinds = [...new Set(r.rules.filter(k => months(data.rules[k])).map(k => data.rules[k].start === "jahresende" ? "ab Jahresende" : "ab Datum"))].join(" / ");
+  const start = archived ? `<div>Fristbeginn: <code>${esc(m.event_field)}</code>${startKinds ? ` (${startKinds})` : ""} · Auslöser: ${esc(m.trigger)}</div>` : "";
+  const rules = r.rules.map(k => `<span class="chip" title="${esc(data.rules[k].note || "")}">${esc(data.rules[k].label)}: ${fmtMonths(months(data.rules[k]))}</span>`).join("") || "–";
+  const norms = rulesWithNorms(r.rules, form).map(normLink).join(", ") || "–";
+  const rels = m.relations.map(x => `<tr><td>${esc(x.field)}</td><td><a href="#card-${nodeId(x.target)}">${esc(x.target)}</a></td><td>${esc(x.on_delete)}</td></tr>`).join("");
+  const refs = (referrers[m.label] || []).map(x => `<tr><td><a href="#card-${nodeId(x.from)}">${esc(x.from)}</a></td><td>${esc(x.field)}</td><td>${esc(x.on_delete)}</td></tr>`).join("");
+  const keepOf = f => !archived ? "–" : m.keep ? (m.keep.includes(f.name) ? "ja (Entwurf)" : "nein") : "zu prüfen";
+  const fields = m.fields.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(f.type)}${f.auto ? ` <span class="chip">${f.auto}</span>` : ""}</td><td>${keepOf(f)}</td><td>☐</td></tr>`).join("");
+  const sim = { deleted: "wird mitgelöscht (CASCADE)", set_null: "bleibt, Verweis wird geleert", blocks_protect: "blockiert heute das Löschen (PROTECT)", blocks_database: "blockiert heute das Löschen (DO_NOTHING)" }[m.simulation] || "nicht betroffen";
+  return `<article class="card" id="card-${nodeId(m.label)}" style="border-left-color:${colorOf(r)}">
     <h3>${esc(m.label)}</h3>
     <span class="chip">${esc(m.group)}</span><span class="chip">Stufe ${m.depth}</span>
     <span class="${m.status === "offen" ? "status-offen" : "muted"}">Prüfstatus: ${m.status === "offen" ? "offen" : "Entwurf, ungeprüft"}</span>
-    <div class="retention">Frist: ${ret}</div>${chain}
+    <div class="retention">${head}</div>${start}
     <div>Regeln: ${rules}</div>
     <div>Normen: ${norms}</div>
-    <div>Fristauslöser: ${esc(m.trigger)}</div>
-    <div>Beim Löschen eines Mitglieds: ${sim}</div>
+    <div>Heute beim Löschen eines Mitglieds (ohne Archiv): ${sim}</div>
+    <details><summary>Felder (${m.fields.length}) – ins Archiv? personenbezogen?</summary>
+      <table><tr><th>Feld</th><th>Typ</th><th>ins Archiv</th><th>pers.</th></tr>${fields}</table></details>
     <details><summary>Verweise (${m.relations.length}) und Verwiesen von (${(referrers[m.label] || []).length})</summary>
       <table><tr><th>Feld</th><th>Ziel</th><th>on_delete</th></tr>${rels}</table>
       <table><tr><th>Modell</th><th>Feld</th><th>on_delete</th></tr>${refs}</table></details>
-    <details><summary>Felder (${m.fields.length}) – personenbezogen?</summary>
-      <table><tr><th>Feld</th><th>Typ</th><th>pers.</th></tr>${fields}</table></details>
   </article>`;
 }
 
 async function render() {
-  for (const b of formsEl.children) b.setAttribute("aria-pressed", b.dataset.key === form);
+  for (const b of formsEl.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.key === form);
+  kBox.checked = kaufmann[form];
+  kBox.disabled = form === "eg" || form === "gmbh" || form === "ev";
   const f = data.legal_forms.find(x => x.key === form);
-  document.getElementById("formInfo").textContent = `${f.label}: Handelsrecht (HGB) ${f.hgb}.`;
-  const results = data.models.map(m => effective(m.label, form));
+  document.getElementById("formInfo").textContent = `${f.label}: Handelsrecht (HGB) ${f.hgb}${kaufmann[form] ? " – HGB-Normen werden angezeigt." : " – HGB gilt hier nicht; steuerliche Fristen nach § 147 AO gelten trotzdem."}`;
+  const results = data.models.map(m => retention(m, form));
   const count = k => results.filter(r => bucketOf(r) === k).length;
   document.getElementById("stats").innerHTML = [
     ["Modelle im Netz", data.models.length + data.log_subclasses.length],
-    ["Prüfkarten", data.models.length],
-    ["geprüft", data.models.filter(m => m.status === "geprüft").length],
+    ["ins Archiv", results.filter(r => !r.na && r.months !== 0).length],
+    ["sofort gelöscht", count("0")],
     ["Frist offen", count("unknown")],
-    ["durch Kette verlängert", results.filter(r => r.via).length],
+    ["geprüft", data.models.filter(m => m.status === "geprüft").length],
   ].map(([l, v]) => `<div class="stat"><b>${v}</b>${l}</div>`).join("");
-  // Cards grouped by the effective retention period of the selected legal form
   const byBucket = {};
   data.models.forEach((m, i) => (byBucket[bucketOf(results[i])] ||= []).push(m));
-  const logCard = `<article class="card" id="card-log_subclasses" style="border-left-color:${colorOf({ years: null })}"><h3>${data.log_subclasses.length} Unterklassen von log.LogEntry</h3>
-     <span class="status-offen">Prüfstatus: offen</span><div class="retention">Frist: offen</div>
+  const logCard = `<article class="card" id="card-log_subclasses" style="border-left-color:${colorOf({ months: null })}"><h3>${data.log_subclasses.length} Unterklassen von log.LogEntry</h3>
+     <span class="status-offen">Prüfstatus: offen</span><div class="retention">Beim Entfernen: ins Archiv · Frist offen → Prüfliste</div>
+     <div>Einträge über Dritte (<code>actor</code>) werden beim Löschen eines Mitglieds nicht mitgelöscht.</div>
      <details><summary>Liste</summary><ul>${data.log_subclasses.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details></article>`;
-  const order = ["10", "8", "6", "3", "0", "unknown", "na"];
+  const order = ["max", "96", "72", "36", "unknown", "0", "na"];
   document.getElementById("cards").innerHTML = order.filter(k => byBucket[k] || k === "unknown").map(k => {
     const bucket = BUCKETS.find(b => b.key === k);
     const ms = (byBucket[k] || []).sort((a, b) => a.label.localeCompare(b.label));
     const cards = ms.map(card).join("") + (k === "unknown" ? logCard : "");
-    const n = ms.length + (k === "unknown" ? 1 : 0);
-    return `<h3 class="bucket"><i class="swatch" style="background:${bucket.color}"></i> ${bucket.label} (${n})</h3><div class="cards">${cards}</div>`;
+    return `<h3 class="bucket"><i class="swatch" style="background:${bucket.color}"></i> ${bucket.label} (${ms.length + (k === "unknown" ? 1 : 0)})</h3><div class="cards">${cards}</div>`;
   }).join("");
+  renderRules();
   const { svg } = await mermaid.render("net" + Date.now(), diagramCode());
   document.getElementById("diagram").innerHTML = svg;
 }
+
+const flow = `flowchart TB
+  A["DELETE im Betrieb (public)"] --> B{"Tabelle aufbewahrungspflichtig?"}
+  B -->|nein| C["sofort gelöscht"]
+  B -->|ja| D["Trigger: Kopie ins Archiv<br/>nur Felder der Feldliste<br/>Frist berechnet"]
+  D --> E{"nächtlicher Job:<br/>Frist abgelaufen und nicht gesperrt?"}
+  E -->|ja| F["endgültig gelöscht<br/>+ Löschprotokoll"]
+  E -->|"nein / Frist offen"| G["bleibt gesperrt<br/>Prüfliste"]
+  H["Werkzeug auf Veranlassung der Solawi<br/>JSON + PDF, Leseprotokoll"] -.-> D
+  style C fill:#b7e4c7,stroke:#333,color:#111
+  style F fill:#b7e4c7,stroke:#333,color:#111
+  style G fill:#ffe08a,stroke:#333,color:#111`;
+document.getElementById("flow").innerHTML = (await mermaid.render("flowsvg", flow)).svg;
 render();
 </script>
 </body>
