@@ -1,7 +1,12 @@
 name: Publish demo pages
 
-# Static demo pages (e.g. the retention demo for FoodCoopX/wirgarten-tapir#1123) from the
-# folder pages/ to GitHub Pages. Kept apart from docs/ so that the MkDocs workflow does not run.
+# Publishes to GitHub Pages:
+# - at the root, the MkDocs documentation built from the branch in `docs_ref`
+#   (preview of FoodCoopX/wirgarten-tapir#1459, clickable data model diagrams)
+# - below it, the static demo pages from the folder pages/ (e.g. demo-1123/)
+# Pages only accepts deployments from master, so this workflow lives on master and checks out
+# the documentation branch separately. Run it by hand after pushing to that branch; it also
+# runs every night.
 on:
   push:
     branches:
@@ -9,7 +14,13 @@ on:
     paths:
       - ".github/workflows/pages-demo.yml"
       - "pages/**"
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      docs_ref:
+        description: "Branch to build the documentation from"
+        default: feat/mermaid-model-diagrams
 
 permissions:
   contents: read
@@ -17,6 +28,9 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+
+env:
+  DOCS_REF: ${{ inputs.docs_ref || 'feat/mermaid-model-diagrams' }}
 
 jobs:
   deploy:
@@ -31,13 +45,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Checkout documentation branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.DOCS_REF }}
+          path: docs-src
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14.10"
+          cache: pip
+          cache-dependency-path: docs-src/requirements-docs.txt
+
+      - name: Install documentation dependencies
+        run: python -m pip install --only-binary ":all:" --requirement docs-src/requirements-docs.txt
+
+      - name: Build documentation
+        working-directory: docs-src
+        run: mkdocs build --strict --site-dir ../site
+
+      - name: Add the demo pages
+        run: |
+          for demo in pages/*/; do
+            cp -r "$demo" site/
+          done
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: pages
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deploy
